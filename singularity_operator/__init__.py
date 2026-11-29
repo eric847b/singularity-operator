@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.52 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.53 - Ultimate self-improving AI system.
 
+v0.5.53: Currency action adds priority_outlier_count for distribution anomaly insight (#43). Version parity restored.
 v0.5.52: Currency action adds priority_zscore_top (top score std-devs above mean) for selection-strength insight (#43). Version parity restored.
 v0.5.51: Currency action adds priority_p25 + priority_p75 for quartile distribution insight (#43). Version parity restored.
 v0.5.50: Currency action adds priority_p90 + priority_p10 for distribution tail insight (#43). Version parity restored.
@@ -73,7 +74,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.52"
+__version__ = "0.5.53"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
