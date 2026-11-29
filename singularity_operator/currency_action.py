@@ -4,6 +4,7 @@ Turns top_experiment / top_score into a recorded next action with provenance.
 Autonomous mode: records and publishes; does not require human outreach to run.
 Never marks won without real payment — payment cannot be fabricated by the loop.
 
+v0.5.53: priority_outlier_count for distribution anomaly insight.
 v0.5.52: priority_zscore_top (top score std-devs above mean) for selection-strength insight.
 v0.5.51: priority_p25 + priority_p75 for quartile distribution insight.
 v0.5.50: priority_p90 + priority_p10 for distribution tail insight.
@@ -310,6 +311,11 @@ def plan_next_action(
     priority_zscore_top = 0.0
     if priority_std_dev > 0 and n > 1:
         priority_zscore_top = round((top_priority_score - avg_priority_score) / priority_std_dev, 3)
+    # v0.5.53: outlier count (scores > mean + 1.5 * std or < mean - 1.5 * std)
+    priority_outlier_count = 0
+    if priority_std_dev > 0 and n > 1:
+        threshold = 1.5 * priority_std_dev
+        priority_outlier_count = sum(1 for s in scores if abs(s - avg_priority_score) > threshold)
 
     steps = list(play.get("steps") or [])
     # v0.5.46: prefer live signal next_concrete_step when present
@@ -359,6 +365,7 @@ def plan_next_action(
         "priority_p25": priority_p25,
         "priority_p75": priority_p75,
         "priority_zscore_top": priority_zscore_top,
+        "priority_outlier_count": priority_outlier_count,
         "days_since_signal": days_since,
         "next_concrete_step": next_concrete_step,
         "steps": steps,
@@ -426,5 +433,6 @@ def action_summary_line(action: Dict[str, Any]) -> str:
         f"p90={action.get('priority_p90', '?')} "
         f"p25={action.get('priority_p25', '?')} "
         f"p75={action.get('priority_p75', '?')} "
-        f"z={action.get('priority_zscore_top', '?')}"
+        f"z={action.get('priority_zscore_top', '?')} "
+        f"outliers={action.get('priority_outlier_count', '?')}"
     )
