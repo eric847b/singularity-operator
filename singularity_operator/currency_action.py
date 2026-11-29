@@ -4,6 +4,7 @@ Turns top_experiment / top_score into a recorded next action with provenance.
 Autonomous mode: records and publishes; does not require human outreach to run.
 Never marks won without real payment — payment cannot be fabricated by the loop.
 
+v0.5.51: priority_p25 + priority_p75 for quartile distribution insight.
 v0.5.50: priority_p90 + priority_p10 for distribution tail insight.
 v0.5.49: priority_rms + priority_trimmed_mean for quadratic and robust central ranking insight.
 v0.5.48: priority_harmonic_mean for robust multiplicative ranking insight.
@@ -283,8 +284,11 @@ def plan_next_action(
     else:
         priority_trimmed_mean = 0.0
     # v0.5.50: 10th and 90th percentiles for distribution tail insight
+    # v0.5.51: 25th and 75th percentiles for quartile distribution insight
     priority_p10 = 0.0
     priority_p90 = 0.0
+    priority_p25 = 0.0
+    priority_p75 = 0.0
     if n > 0:
         def _percentile(sorted_vals: List[float], p: float) -> float:
             if not sorted_vals:
@@ -299,6 +303,8 @@ def plan_next_action(
             return d0 + d1
         priority_p10 = round(_percentile(sorted_scores, 10), 3)
         priority_p90 = round(_percentile(sorted_scores, 90), 3)
+        priority_p25 = round(_percentile(sorted_scores, 25), 3)
+        priority_p75 = round(_percentile(sorted_scores, 75), 3)
 
     steps = list(play.get("steps") or [])
     # v0.5.46: prefer live signal next_concrete_step when present
@@ -345,6 +351,8 @@ def plan_next_action(
         "priority_trimmed_mean": priority_trimmed_mean,
         "priority_p10": priority_p10,
         "priority_p90": priority_p90,
+        "priority_p25": priority_p25,
+        "priority_p75": priority_p75,
         "days_since_signal": days_since,
         "next_concrete_step": next_concrete_step,
         "steps": steps,
@@ -409,5 +417,7 @@ def action_summary_line(action: Dict[str, Any]) -> str:
         f"rms={action.get('priority_rms', '?')} "
         f"trim={action.get('priority_trimmed_mean', '?')} "
         f"p10={action.get('priority_p10', '?')} "
-        f"p90={action.get('priority_p90', '?')}"
+        f"p90={action.get('priority_p90', '?')} "
+        f"p25={action.get('priority_p25', '?')} "
+        f"p75={action.get('priority_p75', '?')}"
     )
