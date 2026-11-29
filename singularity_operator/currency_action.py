@@ -4,6 +4,7 @@ Turns top_experiment / top_score into a recorded next action with provenance.
 Autonomous mode: records and publishes; does not require human outreach to run.
 Never marks won without real payment — payment cannot be fabricated by the loop.
 
+v0.5.50: priority_p90 + priority_p10 for distribution tail insight.
 v0.5.49: priority_rms + priority_trimmed_mean for quadratic and robust central ranking insight.
 v0.5.48: priority_harmonic_mean for robust multiplicative ranking insight.
 v0.5.47: priority_geometric_mean for multiplicative ranking insight.
@@ -281,6 +282,23 @@ def plan_next_action(
         priority_trimmed_mean = round(avg_priority_score, 3)
     else:
         priority_trimmed_mean = 0.0
+    # v0.5.50: 10th and 90th percentiles for distribution tail insight
+    priority_p10 = 0.0
+    priority_p90 = 0.0
+    if n > 0:
+        def _percentile(sorted_vals: List[float], p: float) -> float:
+            if not sorted_vals:
+                return 0.0
+            k = (len(sorted_vals) - 1) * (p / 100.0)
+            f = math.floor(k)
+            c = math.ceil(k)
+            if f == c:
+                return sorted_vals[int(k)]
+            d0 = sorted_vals[int(f)] * (c - k)
+            d1 = sorted_vals[int(c)] * (k - f)
+            return d0 + d1
+        priority_p10 = round(_percentile(sorted_scores, 10), 3)
+        priority_p90 = round(_percentile(sorted_scores, 90), 3)
 
     steps = list(play.get("steps") or [])
     # v0.5.46: prefer live signal next_concrete_step when present
@@ -325,6 +343,8 @@ def plan_next_action(
         "priority_harmonic_mean": priority_harmonic_mean,
         "priority_rms": priority_rms,
         "priority_trimmed_mean": priority_trimmed_mean,
+        "priority_p10": priority_p10,
+        "priority_p90": priority_p90,
         "days_since_signal": days_since,
         "next_concrete_step": next_concrete_step,
         "steps": steps,
@@ -387,5 +407,7 @@ def action_summary_line(action: Dict[str, Any]) -> str:
         f"geo={action.get('priority_geometric_mean', '?')} "
         f"harm={action.get('priority_harmonic_mean', '?')} "
         f"rms={action.get('priority_rms', '?')} "
-        f"trim={action.get('priority_trimmed_mean', '?')}"
+        f"trim={action.get('priority_trimmed_mean', '?')} "
+        f"p10={action.get('priority_p10', '?')} "
+        f"p90={action.get('priority_p90', '?')}"
     )
