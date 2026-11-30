@@ -1,8 +1,8 @@
-"""Singularity Operator v0.5.55 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.56 - Ultimate self-improving AI system.
 
+v0.5.56: Currency action adds priority_mode_share for relative mode strength insight (#43). Version parity restored.
 v0.5.55: Currency action adds priority_mode_frequency for mode strength insight (#43). Version parity restored.
 v0.5.54: Currency action adds priority_mode for distribution mode insight (#43). Version parity restored.
-v0.5.53: Currency action adds priority_outlier_count for distribution anomaly insight (#43). Version parity restored.
 """
 
 from .everything_db import EverythingDB
@@ -36,7 +36,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.55"
+__version__ = "0.5.56"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
