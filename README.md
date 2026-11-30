@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.54
+# Singularity Operator v0.5.55
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, and continuous upgrade from live ROI ranking — powered by a zero-cost free AI rotator.
 
@@ -38,11 +38,11 @@ Seamless failover — work never pauses on rate limits or missing keys.
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).  
 Orchestrator task `currency_signal` stores the signal; `continuous_roi_rank` **hard-biases** toward the highest expected $/effort open experiment when the signal is live.
 
+v0.5.55 adds `priority_mode_frequency` (count of most frequent priority score) for mode strength insight on priority scores.
+
 v0.5.54 adds `priority_mode` (most frequent priority score) for distribution mode insight on priority scores.
 
 v0.5.53 adds `priority_outlier_count` for distribution anomaly insight on priority scores.
-
-v0.5.52 adds `priority_zscore_top` (top score std-devs above mean) for selection-strength insight on priority scores.
 
 ## Releases & Windows executable
 
@@ -54,21 +54,18 @@ Download the latest **Release** from the [Releases page](https://github.com/eric
 
 The release workflow checks that `VERSION`, `pyproject.toml`, `singularity_operator/__init__.py`, the README heading, and the pushed tag all agree. Required builds fail closed; optional executable builds are not silently ignored.
 
-After the v0.5.54 changes are merged, publish the matching tag:
+After the v0.5.55 changes are merged, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.54
-git push origin v0.5.54
+git tag v0.5.55
+git push origin v0.5.55
 ```
+
+## What's New in v0.5.55
+- Currency action adds `priority_mode_frequency` for mode strength insight on priority scores (#43). Version parity restored.
 
 ## What's New in v0.5.54
 - Currency action adds `priority_mode` for distribution mode insight on priority scores (#43). Version parity restored.
 
-## What's New in v0.5.53
-- Currency action adds `priority_outlier_count` for distribution anomaly insight on priority scores (#43). Version parity restored.
-
-## What's New in v0.5.52
-- Currency action adds `priority_zscore_top` (top score std-devs above mean) for selection-strength insight on priority scores (#43). Version parity restored.
-
-*Status: v0.5.54 version parity complete; publish tag after CI passes.*
+*Status: v0.5.55 version parity complete; publish tag after CI passes.*
