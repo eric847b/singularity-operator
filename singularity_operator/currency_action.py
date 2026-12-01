@@ -455,7 +455,7 @@ def action_summary_line(action: Dict[str, Any]) -> str:
         f"p90={action.get('priority_p90', '?')} "
         f"p25={action.get('priority_p25', '?')} "
         f"p75={action.get('priority_p75', '?')} "
-        f"zscore={action.get('priority_zscore_top', '?')} "
+        f"z={action.get('priority_zscore_top', '?')} "
         f"outliers={action.get('priority_outlier_count', '?')} "
         f"mode={action.get('priority_mode', '?')} "
         f"mode_freq={action.get('priority_mode_frequency', '?')} "
@@ -463,3 +463,4 @@ def action_summary_line(action: Dict[str, Any]) -> str:
         f"runway={action.get('runway_weeks', '?')} "
         f"wnet={action.get('weekly_net', '?')}"
     )
+
