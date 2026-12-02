@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.57 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.58 - Ultimate self-improving AI system.
 
+v0.5.58: Add runway_bias multiplier to currency priority scores for stronger wealth runway signal (#43). Version parity.
 v0.5.57: Wire wealth runway_weeks + weekly_net + net into continuous_roi_rank and currency action (#43). Version parity.
 v0.5.56: Currency action adds priority_mode_share for relative mode strength insight (#43). Version parity restored.
 v0.5.55: Currency action adds priority_mode_frequency for mode strength insight (#43). Version parity restored.
@@ -37,7 +38,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.57"
+__version__ = "0.5.58"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
