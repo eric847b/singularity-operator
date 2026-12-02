@@ -4,6 +4,7 @@ Turns top_experiment / top_score into a recorded next action with provenance.
 Autonomous mode: records and publishes; does not require human outreach to run.
 Never marks won without real payment — payment cannot be fabricated by the loop.
 
+v0.5.58: Add runway_bias multiplier (higher urgency when runway_weeks low) to priority scores (#43).
 v0.5.57: Wire wealth runway_weeks + weekly_net + net into action for continuous_roi_rank bias (#43).
 v0.5.56: priority_mode_share (mode frequency / n) for relative mode strength insight.
 v0.5.55: priority_mode_frequency (count of most frequent priority score) for mode strength insight.
@@ -140,6 +141,15 @@ def _first_autonomous_step(steps: List[str]) -> str:
     return ""
 
 
+def _runway_bias(runway_weeks: Optional[float]) -> float:
+    """Higher bias (urgency) when runway is low. Neutral at 12+ weeks."""
+    if runway_weeks is None or runway_weeks >= 12:
+        return 1.0
+    if runway_weeks <= 0:
+        return 1.5
+    return round(1.0 + max(0.0, (12.0 - float(runway_weeks)) / 24.0), 3)
+
+
 def plan_next_action(
     currency_signal: Optional[Dict[str, Any]] = None,
     roi_pick: Optional[Dict[str, Any]] = None,
@@ -179,6 +189,11 @@ def plan_next_action(
     confidence = max(0.35, min(round(confidence, 2), 1.0))
 
     ranked = _ranked_experiments(confidence)
+    runway_weeks = cur.get("runway_weeks")
+    bias = _runway_bias(runway_weeks)
+    if bias != 1.0:
+        for item in ranked:
+            item["priority_score"] = round(item["priority_score"] * bias, 2)
 
     top_by_priority = ranked[0]["experiment_id"] if ranked else DEFAULT_EXPERIMENT
     selection_reason = "explicit_signal" if (cur.get("top_experiment") or roi.get("top_experiment")) else "priority_rank"
@@ -385,9 +400,10 @@ def plan_next_action(
         "priority_mode": priority_mode,
         "priority_mode_frequency": priority_mode_frequency,
         "priority_mode_share": priority_mode_share,
-        "runway_weeks": cur.get("runway_weeks"),
+        "runway_weeks": runway_weeks,
         "weekly_net": cur.get("weekly_net"),
         "net": cur.get("net"),
+        "runway_bias": bias,
         "days_since_signal": days_since,
         "next_concrete_step": next_concrete_step,
         "steps": steps,
@@ -461,6 +477,6 @@ def action_summary_line(action: Dict[str, Any]) -> str:
         f"mode_freq={action.get('priority_mode_frequency', '?')} "
         f"mode_share={action.get('priority_mode_share', '?')} "
         f"runway={action.get('runway_weeks', '?')} "
+        f"bias={action.get('runway_bias', '?')} "
         f"wnet={action.get('weekly_net', '?')}"
     )
-
