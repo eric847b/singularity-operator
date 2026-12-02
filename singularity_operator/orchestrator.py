@@ -1,4 +1,5 @@
-"""SingularityOrchestrator v0.5.59 - continuous_roi_rank records effective_priority_score (#43).
+"""SingularityOrchestrator v0.5.60 - surface effective_priority_score on continuous_roi_rank results (#43).
+v0.5.59 - continuous_roi_rank records effective_priority_score (#43).
 v0.5.57 - Wire wealth runway into continuous_roi_rank (#43).
 
 Pulls api_core_remaining / monthly_refill_days from AGA profile into feedback
@@ -156,7 +157,6 @@ class SingularityOrchestrator:
                     fb["currency_version"] = aga_cur.get("version")
                     fb["currency_preferred"] = aga_cur.get("preferred_currency_path")
                     fb["currency_signal"] = aga_cur
-                # Usage / credits from AGA usage_tracker
                 for k in (
                     "api_core_remaining",
                     "api_core_limit",
@@ -275,6 +275,9 @@ class SingularityOrchestrator:
                     "currency_preferred": prefer_currency,
                     "top_experiment": top_exp,
                     "top_score": top_score,
+                    "effective_priority_score": pick.get("effective_priority_score"),
+                    "runway_bias_factor": pick.get("runway_bias_factor"),
+                    "top_priority_score": pick.get("top_priority_score"),
                     "aga_parity": cur.get("aga_parity"),
                     "stored_key": key,
                     "parent_key": self.last_currency_key,
@@ -413,7 +416,7 @@ class SingularityOrchestrator:
 
     def get_status(self) -> Dict[str, Any]:
         return {
-            "version": "0.5.22",
+            "version": "0.5.60",
             "cycles": self.cycle_count,
             "db_health": self.db.get_health_snapshot(),
             "aga_feedback": self.last_aga,
@@ -428,5 +431,4 @@ class SingularityOrchestrator:
         }
 
 
-print("SingularityOrchestrator v0.5.22 - AGA usage/credits in evolution summary")
-
+print("SingularityOrchestrator v0.5.60 - effective_priority on rank results + identity parity")
