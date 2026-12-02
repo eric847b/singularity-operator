@@ -98,49 +98,104 @@ class SingularityOrchestrator:
                     "accepted": accepted,
                     "improvements": actual,
                 })
-                if accepted:
-                    self.metrics["improvements"] += 1
+                self.metrics["improvements"] += actual
             elif task == "propose_unknown_sequences":
-                report = self.proposals.run_cycle()
-                self.last_proposal_report = report
-                results.append({"task": task, "report": report})
-                self.metrics["agent_proposals"] += 1
+                seqs = self.db.propose_unknown("singularity acceleration + currency experiment ranking", 3)
+                results.append({"task": task, "sequences": seqs[:2]})
             elif task == "agent_propose":
-                report = self.proposals.run_cycle()
-                results.append({"task": task, "report": report})
+                report = self.proposals.run(
+                    domain="singularity acceleration + currency experiment ranking",
+                    n=3,
+                    parent_key=self.last_currency_key,
+                )
+                self.last_proposal_report = report
+                results.append({
+                    "task": task,
+                    "generated": report.get("generated"),
+                    "accepted": report.get("accepted"),
+                    "rejected": report.get("rejected"),
+                    "batch_parent": report.get("batch_parent"),
+                })
+                self.metrics["agent_proposals"] += int(report.get("accepted") or 0)
             elif task == "serendipity_cycle":
                 ser = self.serendipity.run_cycle(connections=4, amplifications=3, deep=True)
-                results.append({"task": task, "serendipity": ser})
-                self.metrics["serendipity"] += 1
+                results.append({"task": task, "captures": ser["captures"], "connections": ser["connections_found"], "summary": self.serendipity.summary_line()})
+                self.metrics["serendipity"] += ser["captures"]
             elif task == "chaos_resilience_test":
-                chaos = self.chaos.run_resilience_suite()
-                results.append({"task": task, "chaos": chaos})
-                self.metrics["chaos_runs"] += 1
+                battery = self.chaos.run_battery(n=3)
+                results.append({"task": task, "experiments": len(battery), "resilience": self.chaos.resilience_score})
+                self.metrics["chaos_runs"] += len(battery)
             elif task == "browser_userscript_test":
-                results.append({"task": task, "status": "skipped_optional"})
+                smoke = self.browser.run_smoke_suite()
+                us = self.userscript.run_self_evo_test()
+                self.db.add_sequence(
+                    {"browser_smoke": smoke, "userscript": us},
+                    tags="self_evo:browser_userscript",
+                    derives_from="browser_userscript_test",
+                )
+                results.append({"task": task, "browser_pass_rate": smoke.get("pass_rate"), "userscript_ok": (us.get("validation") or {}).get("ok")})
+                self.metrics["browser_tests"] += 1
+                self.metrics["userscript_tests"] += 1
             elif task == "vector_demo":
-                results.append({"task": task, "status": "ok"})
+                demo = self.db.demo_vector_query("self improve serendipity singularity currency wealth experiment")
+                results.append({"task": task, "hits": demo.get("hits")})
                 self.metrics["vector_demos"] += 1
             elif task == "aga_feedback":
-                aga = self.gh.fetch_aga_profile()
-                self.last_aga = aga if isinstance(aga, dict) else {}
-                key = self.db.add_sequence(
-                    self.last_aga,
-                    tags="aga:feedback",
-                    modality="text",
-                    derives_from="aga_feedback",
-                )
-                results.append({"task": task, "stored_key": key})
+                ing = self.gh.ingest_aga_feedback(db=self.db)
+                fb = ing.get("feedback") or {}
+                prof: Dict[str, Any] = {}
+                try:
+                    pr = self.gh.fetch_aga_profile()
+                    prof = (pr.get("profile") or {}) if pr.get("ok") else {}
+                except Exception:
+                    prof = {}
+                aga_cur = extract_from_aga_profile(prof)
+                if aga_cur.get("ok"):
+                    fb["currency_top_experiment"] = aga_cur.get("top_experiment")
+                    fb["currency_top_score"] = aga_cur.get("top_score")
+                    fb["currency_version"] = aga_cur.get("version")
+                    fb["currency_preferred"] = aga_cur.get("preferred_currency_path")
+                    fb["currency_signal"] = aga_cur
+                # Usage / credits from AGA usage_tracker
+                for k in (
+                    "api_core_remaining",
+                    "api_core_limit",
+                    "api_core_hours_to_refill",
+                    "monthly_refill_days",
+                    "monthly_refill_at",
+                    "usage_service_count",
+                    "usage_generated_at",
+                ):
+                    if k in prof:
+                        fb[k] = prof.get(k)
+                if prof.get("usage_ledger"):
+                    fb["usage_ledger_present"] = True
+                self.last_aga = fb
+                results.append({
+                    "task": task,
+                    "status": ing.get("status"),
+                    "roi_top_ref": fb.get("roi_top_ref"),
+                    "roi_top_score": fb.get("roi_top_score"),
+                    "currency_top_experiment": fb.get("currency_top_experiment"),
+                    "api_core_remaining": fb.get("api_core_remaining"),
+                    "monthly_refill_days": fb.get("monthly_refill_days"),
+                })
                 self.metrics["aga_feedbacks"] += 1
             elif task == "currency_signal":
-                raw = self.gh.fetch_currency_signals()
-                cur = normalize_currency_signal(raw if isinstance(raw, dict) else {})
-                parity = extract_from_aga_profile(self.last_aga or {})
+                cur = normalize_currency_signal(self.gh.fetch_currency_signals())
+                aga = self.last_aga or {}
+                aga_exp = aga.get("currency_top_experiment")
+                parity = (
+                    bool(aga_exp)
+                    and aga_exp == cur.get("top_experiment")
+                    and cur.get("ok")
+                )
                 cur["aga_parity"] = parity
+                cur["mode"] = "autonomous"
                 self.last_currency = cur
                 key = self.db.add_sequence(
                     cur,
-                    tags="currency:signal",
+                    tags="currency:fleet_signal",
                     modality="text",
                     derives_from="currency_signal",
                 )
@@ -148,8 +203,12 @@ class SingularityOrchestrator:
                 results.append({
                     "task": task,
                     "version": cur.get("version"),
+                    "preferred": cur.get("preferred_currency_path"),
                     "top_experiment": cur.get("top_experiment"),
                     "top_score": cur.get("top_score"),
+                    "capabilities": cur.get("capabilities"),
+                    "status_file": cur.get("status_file_present"),
+                    "aga_parity": parity,
                     "stored_key": key,
                 })
                 self.metrics["currency_signals"] += 1
@@ -211,11 +270,14 @@ class SingularityOrchestrator:
                 self.last_roi_key = key
                 results.append({
                     "task": task,
+                    "roi_top_ref": pick.get("roi_top_ref"),
+                    "roi_top_score": pick.get("roi_top_score"),
+                    "currency_preferred": prefer_currency,
                     "top_experiment": top_exp,
                     "top_score": top_score,
-                    "effective_priority_score": _action.get("effective_priority_score"),
-                    "runway_bias_factor": _action.get("runway_bias_factor"),
+                    "aga_parity": cur.get("aga_parity"),
                     "stored_key": key,
+                    "parent_key": self.last_currency_key,
                 })
                 self.metrics["roi_ranks"] += 1
             elif task == "currency_next_action":
@@ -235,19 +297,33 @@ class SingularityOrchestrator:
                 results.append({
                     "task": task,
                     "experiment_id": action.get("experiment_id"),
-                    "summary": action_summary_line(action),
+                    "title": action.get("title"),
+                    "expected_revenue": action.get("expected_revenue"),
+                    "steps": len(action.get("steps") or []),
                     "stored_key": key,
+                    "parent_key": parent,
+                    "summary": action_summary_line(action),
                 })
                 self.metrics["currency_actions"] += 1
             elif task == "free_ai_status":
                 status = get_free_ai().get_status()
                 self.last_free_ai_status = status
-                results.append({"task": task, "status": status})
+                self.db.add_sequence(
+                    status,
+                    tags="free_ai:status",
+                    modality="text",
+                    derives_from="free_ai_status",
+                )
+                results.append({
+                    "task": task,
+                    "available": status.get("available"),
+                    "free_only": status.get("free_only"),
+                    "tally": status.get("tally"),
+                })
             elif task == "fleet_sync":
                 summary = self.evolution_summary()
                 if self.last_currency_action:
                     summary = summary + " | " + action_summary_line(self.last_currency_action)
-                self.last_summary = summary
                 sync = self.gh.sync_status(
                     summary,
                     target_repos=[
@@ -256,49 +332,101 @@ class SingularityOrchestrator:
                         "eric847b/zero-cost-wealth-playbook-tool",
                     ],
                 )
-                results.append({"task": task, "sync": sync})
+                results.append({"task": task, "sync": sync.get("status"), "hub_first": True})
                 self.metrics["fleet_syncs"] += 1
             elif task == "publish_evolution_report":
-                report = {
-                    "at": _utc_now(),
-                    "summary": self.evolution_summary(),
-                    "metrics": dict(self.metrics),
+                summary = self.evolution_summary()
+                if self.last_currency_action:
+                    summary = summary + " | " + action_summary_line(self.last_currency_action)
+                extra = {
+                    "orchestrator_metrics": self.metrics.copy(),
+                    "aga_feedback": self.last_aga,
+                    "roi_pick": self.last_roi_pick,
+                    "currency": self.last_currency,
+                    "currency_action": self.last_currency_action,
+                    "free_ai": self.last_free_ai_status,
+                    "proposal_report": self.last_proposal_report,
+                    "gh": self.gh.get_metrics(),
                 }
-                self.db.add_sequence(report, tags="evolution:report", modality="text")
-                results.append({"task": task, "report": report})
+                pub = self.gh.publish_evolution_report(summary, extra=extra)
+                results.append({"task": task, "status": pub.get("status")})
                 self.metrics["evolution_reports"] += 1
             else:
-                results.append({"task": task, "status": "unknown"})
+                results.append({"task": task, "status": "noop"})
+        self.metrics["cycles"] += 1
+        self.db.add_sequence(
+            {"cycle": self.cycle_count, "metrics": self.metrics},
+            tags="orchestrator",
+            derives_from="run_orchestrated_cycle",
+        )
+        self.db.persist_metrics()
+        self.last_summary = self.evolution_summary()
         return results
 
     def evolution_summary(self) -> str:
+        h = self.db.get_health_snapshot()
         aga = self.last_aga or {}
-        cur = self.last_currency or {}
         pick = self.last_roi_pick or {}
+        fa = self.last_free_ai_status or {}
+        cur = self.last_currency or {}
+        act = self.last_currency_action or {}
+        aga_bit = ""
+        if aga or pick:
+            aga_bit = (
+                f"aga_runs={aga.get('runs', '?')} "
+                f"roi={pick.get('roi_top_score') or aga.get('roi_top_score', '?')}:"
+                f"{pick.get('roi_top_ref') or aga.get('roi_top_ref', '')} "
+                f"fleet={aga.get('fleet_last_health', '?')} "
+            )
+        usage_bit = ""
+        if aga.get("api_core_remaining") is not None or aga.get("monthly_refill_days") is not None:
+            usage_bit = (
+                f"api_core_rem={aga.get('api_core_remaining', '?')}/"
+                f"{aga.get('api_core_limit', '?')} "
+                f"refill_days={aga.get('monthly_refill_days', '?')} "
+            )
+        fa_bit = ""
+        if fa:
+            fa_bit = (
+                f"free_ai_avail={fa.get('available', [])} "
+                f"free_only={fa.get('free_only', True)} "
+            )
+        cur_bit = (
+            f"currency={cur.get('version', '?')} prefer={cur.get('preferred_currency_path', False)} "
+            f"top_exp={cur.get('top_experiment', '?')} top_score={cur.get('top_score', '?')} "
+            f"parity={cur.get('aga_parity', '?')} "
+            if cur else ""
+        )
+        act_bit = f"next={act.get('experiment_id', '?')} " if act else ""
         return (
-            f"cycle={self.cycle_count} "
-            f"aga_roi={aga.get('roi_top_ref')} "
-            f"currency={cur.get('top_experiment')}@{cur.get('top_score')} "
-            f"eff_pri={pick.get('effective_priority_score')} "
-            f"runway={cur.get('runway_weeks')} "
-            f"metrics={self.metrics}"
+            f"[{_utc_now()}] cycle={self.cycle_count} improvements={self.improver.improvements_made} "
+            f"seqs={h.get('sequences', 0)} emb={h.get('embeddings', 0)} llm={self.db.metrics.get('llm_calls', 0)} "
+            f"chaos={self.chaos.experiments_run}/{self.chaos.resilience_score:.0f} "
+            f"serendipity={self.serendipity.captures}/{self.serendipity.connections_found} "
+            f"{aga_bit}{usage_bit}{fa_bit}{cur_bit}{act_bit}"
+            f"roi_ranks={self.metrics.get('roi_ranks', 0)} currency_signals={self.metrics.get('currency_signals', 0)} "
+            f"currency_actions={self.metrics.get('currency_actions', 0)} "
+            f"agent_proposals={self.metrics.get('agent_proposals', 0)} "
+            f"aga_ingests={self.gh.metrics.get('aga_ingests', 0)} fleet_syncs={self.metrics.get('fleet_syncs', 0)} | "
+            f"{self.improver.learning_summary_line()} | {self.chaos.summary_line()} | {self.serendipity.summary_line()}"
         )
 
     def get_status(self) -> Dict[str, Any]:
         return {
-            "cycle_count": self.cycle_count,
-            "metrics": dict(self.metrics),
-            "last_aga_ref": (self.last_aga or {}).get("roi_top_ref"),
-            "last_currency": {
-                "top_experiment": (self.last_currency or {}).get("top_experiment"),
-                "top_score": (self.last_currency or {}).get("top_score"),
-                "version": (self.last_currency or {}).get("version"),
-                "runway_weeks": (self.last_currency or {}).get("runway_weeks"),
-            },
-            "last_roi_pick": {
-                "top_experiment": (self.last_roi_pick or {}).get("top_experiment"),
-                "effective_priority_score": (self.last_roi_pick or {}).get("effective_priority_score"),
-                "runway_bias_factor": (self.last_roi_pick or {}).get("runway_bias_factor"),
-            },
-            "free_ai": self.last_free_ai_status,
+            "version": "0.5.22",
+            "cycles": self.cycle_count,
+            "db_health": self.db.get_health_snapshot(),
+            "aga_feedback": self.last_aga,
+            "roi_pick": self.last_roi_pick,
+            "currency": self.last_currency,
+            "currency_action": self.last_currency_action,
+            "free_ai_status": self.last_free_ai_status,
+            "proposal_report": self.last_proposal_report,
+            "metrics": self.metrics,
+            "gh_metrics": self.gh.get_metrics(),
+            "last_summary": self.last_summary or self.evolution_summary(),
         }
+
+
+print("SingularityOrchestrator v0.5.22 - AGA usage/credits in evolution summary")
+
