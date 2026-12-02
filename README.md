@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.59
+# Singularity Operator v0.5.60
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, and continuous upgrade from live ROI ranking — powered by a zero-cost free AI rotator.
 
@@ -30,43 +30,35 @@ Continuous development loops use `singularity_operator/free_ai_client.py`:
 | 4        | OpenRouter free | Optional      | `:free` models                 |
 | 5        | Together free   | Optional      | Free tier                      |
 
-Seamless failover — work never pauses on rate limits or missing keys.  
-`FreeAIClient.get_status()` surfaces live available providers + tally for ROI / Orchestrator.
+Seamless failover — work never pauses on rate limits or missing keys.
 
 ## Currency fleet signal + experiment ranking
 
-`GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).  
-Orchestrator task `currency_signal` stores the signal; `continuous_roi_rank` **hard-biases** toward the highest expected $/effort open experiment when the signal is live.
+`GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
-v0.5.59 applies `runway_bias_factor` to `effective_priority_score` so short runway **actually ranks** currency work higher (not only reported).
+v0.5.60 surfaces `effective_priority_score` / `runway_bias_factor` on **continuous_roi_rank cycle results** (not only inside the stored pick).
 
-v0.5.58 adds `runway_bias_factor` (urgency multiplier when runway_weeks is short) into currency action for continuous_roi_rank wealth bias.
-
-v0.5.57 wires `runway_weeks` + `weekly_net` + `net` from the currency signal into continuous_roi_rank and currency action for wealth runway bias.
+v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored full orchestrator task logic (PR #49).
 
 ## Releases & Windows executable
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-- **`singularity-operator.exe`** — single-file Windows launcher
-- Wheel / sdist for `pip install`
-- **`SHA256SUMS`** — verify downloaded release assets before use
-
-After the v0.5.59 changes are merged, publish the matching tag:
+After v0.5.60 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.59
-git push origin v0.5.59
+git tag v0.5.60
+git push origin v0.5.60
 ```
 
+## What's New in v0.5.60
+- continuous_roi_rank cycle results include `effective_priority_score`, `runway_bias_factor`, `top_priority_score`
+- Cleared leftover 0.5.22 identity strings in orchestrator get_status / footer
+- Version parity across VERSION, pyproject, __init__, README
+
 ## What's New in v0.5.59
-- Apply `runway_bias_factor` to `effective_priority_score` so short runway ranks currency work higher (#43). Version parity.
+- `effective_priority_score = top_priority_score * runway_bias_factor`
+- Full orchestrator restore (PR #49); Release published with Windows executables + wheel/sdist
 
-## What's New in v0.5.58
-- Currency action adds `runway_bias_factor` for urgency bias when runway is short into continuous_roi_rank (#43). Version parity.
-
-## What's New in v0.5.57
-- Currency action wires `runway_weeks` + `weekly_net` + `net` into continuous_roi_rank and currency action for wealth runway bias (#43). Version parity restored.
-
-*Status: v0.5.59 version parity in progress; currency_action effective_priority landing next.*
+*Status: v0.5.60 continuous upgrade; tag after CI.*
