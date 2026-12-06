@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.60
+# Singularity Operator v0.5.61
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, and continuous upgrade from live ROI ranking — powered by a zero-cost free AI rotator.
 
@@ -36,6 +36,8 @@ Seamless failover — work never pauses on rate limits or missing keys.
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.61 adds `priority_above_mean_count` for distribution mass-above-mean insight into ranking concentration.
+
 v0.5.60 surfaces `effective_priority_score` / `runway_bias_factor` on **continuous_roi_rank cycle results** (not only inside the stored pick).
 
 v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored full orchestrator task logic (PR #49).
@@ -44,13 +46,17 @@ v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored 
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.60 lands, publish the matching tag:
+After v0.5.61 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.60
-git push origin v0.5.60
+git tag v0.5.61
+git push origin v0.5.61
 ```
+
+## What's New in v0.5.61
+- `priority_above_mean_count` for distribution mass-above-mean insight into ranking concentration
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md
 
 ## What's New in v0.5.60
 - continuous_roi_rank cycle results include `effective_priority_score`, `runway_bias_factor`, `top_priority_score`
@@ -61,4 +67,4 @@ git push origin v0.5.60
 - `effective_priority_score = top_priority_score * runway_bias_factor`
 - Full orchestrator restore (PR #49); Release published with Windows executables + wheel/sdist
 
-*Status: v0.5.60 continuous upgrade; tag after CI.*
+*Status: v0.5.61 continuous upgrade; tag after CI.*
