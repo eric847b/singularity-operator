@@ -1,1 +1,26 @@
-PLACEHOLDER
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "singularity-operator"
+version = "0.5.61"
+description = "Ultimate self-improving AI (Singularity Operator): EverythingDB + SelfImprover + Orchestrator + FreeAIClient + continuous ROI ranking + effective_priority_score on rank results + runway_bias_factor + currency fleet signal. AGA usage/credits visibility."
+authors = [{name = "Eric (Mufnluvn)"}]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["requests>=2.31.0,<3", "groq>=0.9.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+singularity-operator = "singularity_operator:main"
+
+[project.urls]
+Homepage = "https://github.com/eric847b/singularity-operator"
+Repository = "https://github.com/eric847b/singularity-operator"
+
+[tool.setuptools.packages.find]
+where = ["."]
