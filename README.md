@@ -1,6 +1,6 @@
-# Singularity Operator v0.5.61
+# Singularity Operator v0.5.62
 
-**Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, and continuous upgrade from live ROI ranking — powered by a zero-cost free AI rotator.
+**Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator.
 
 ## Overview
 
@@ -13,10 +13,11 @@ The project focuses on:
 - Knowledge validation
 - Architecture evolution
 - Cross-system orchestration
+- Zero-cost currency / wealth path
 
 The goal is practical autonomous system development through iterative evolution rather than speculative end-state intelligence claims.
 
-See [ROADMAP.md](ROADMAP.md) and [docs/](docs/) for the phased plan, architecture, and documentation policy.
+See [ROADMAP.md](ROADMAP.md), [agent.md](agent.md), and [docs/](docs/) for the phased plan, agent instructions, architecture, and documentation policy.
 
 ## Free AI Capacity
 
@@ -46,13 +47,19 @@ v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored 
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.61 lands, publish the matching tag:
+After v0.5.62 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.61
-git push origin v0.5.61
+git tag v0.5.62
+git push origin v0.5.62
 ```
+
+## What's New in v0.5.62
+- **agent.md** — canonical instructions for every AI operator (autonomous, free-only, highest-ROI first, currency path, no simulated work)
+- ROADMAP Phase 5 (Agent & Fleet Coherence)
+- CONTINUOUS_CONTEXT.md refreshed to 2026-12-07 with current priority stack
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md
 
 ## What's New in v0.5.61
 - `priority_above_mean_count` for distribution mass-above-mean insight into ranking concentration
@@ -63,8 +70,4 @@ git push origin v0.5.61
 - Cleared leftover 0.5.22 identity strings in orchestrator get_status / footer
 - Version parity across VERSION, pyproject, __init__, README
 
-## What's New in v0.5.59
-- `effective_priority_score = top_priority_score * runway_bias_factor`
-- Full orchestrator restore (PR #49); Release published with Windows executables + wheel/sdist
-
-*Status: v0.5.61 continuous upgrade; tag after CI.*
+*Status: v0.5.62 continuous upgrade; tag after CI.*
