@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.61 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.62 - Ultimate self-improving AI system.
 
+v0.5.62: agent.md canonical AI operator instructions; ROADMAP Phase 5 (Agent & Fleet Coherence); CONTINUOUS_CONTEXT refreshed to 2026-12-07.
 v0.5.61: Add priority_above_mean_count for distribution mass-above-mean insight into ranking concentration (#43). Version parity.
 v0.5.60: Surface effective_priority_score on continuous_roi_rank cycle results; clear leftover 0.5.22 identity (#43). Version parity.
 v0.5.59: Apply runway_bias_factor to effective_priority_score so short runway actually ranks currency work higher (#43). Version parity.
@@ -39,7 +40,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.61"
+__version__ = "0.5.62"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
