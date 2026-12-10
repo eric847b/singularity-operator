@@ -1,6 +1,6 @@
 # Continuous Free-AI Context & Roadmap
 
-**Last updated:** 2026-12-07  
+**Last updated:** 2026-12-10  
 **Purpose:** Keep free AIs (local + Pollinations no-key + free tiers) fully context-aware and connected to everything they need while they add software and fix things continuously.
 
 ## Hard Constraint (2026-10-15, still active)
@@ -14,7 +14,7 @@ Private repos consume limited GitHub Actions minutes (Free plan ~2,000 Linux min
 - `eric847b/autonomous-github-agent` — **private** — control plane / Catalyst (keep light; avoid frequent schedules)
 - `eric847b/collabhub-modules` — public
 - `eric847b/modular-hub-modernization` — public
-- `eric847b/zero-cost-wealth-playbook-tool` — public — currency path: tracker, runway, experiment rank/suggest, quote
+- `eric847b/zero-cost-wealth-playbook-tool` — public — **v1.0.8** — currency path: tracker, runway, experiment rank/suggest, quote; top experiment: setup-session-offer @ 49.67 (signal refreshed 2026-12-10)
 
 ## Free AI Pool (never pause)
 1. Local first (Ollama / LM Studio / LocalAI) — permanent free
@@ -28,23 +28,23 @@ Private repos consume limited GitHub Actions minutes (Free plan ~2,000 Linux min
 Your choice. Highest-return root action first. Improve zero-cost continuous development, free AI capacity, currency/wealth path, and software that fixes itself. Keep full context of the fleet. Respect private Actions minute limit — prefer public repos and local runners. Produce real measurable progress. Follow agent.md.
 ```
 
-## Current High-ROI Themes (updated 2026-12-07)
-1. **Real currency delivery** — act on live top experiment from zero-cost-wealth-playbook-tool; surface concrete next human step; ledger only on real evidence.
+## Current High-ROI Themes (updated 2026-12-10)
+1. **Real currency delivery** — top experiment remains setup-session-offer ($149). Signal refreshed; keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
 2. **Public-first continuous loops** — keep Auto-Evolve, ROI, quality gates, free-AI refinement on public repos only.
-3. **Agent coherence** — agent.md is now the canonical instruction set for every AI operator on this repo.
+3. **Agent coherence** — agent.md is the canonical instruction set for every AI operator on singularity-operator.
 4. **Minimize private quota burn** — throttle CI, prefer workflow_dispatch on private repos.
 5. Expand free AI capacity and reliability (FreeAIClient.get_status live; tests + .bandit keep quality clean).
 
 ## Recent measurable progress
+- zero-cost-wealth-playbook-tool **v1.0.8**: CURRENCY_STATUS.md refreshed 2026-12-10; VERSION + README parity; top experiment confirmed.
 - singularity-operator **v0.5.62**: agent.md created; ROADMAP Phase 5 (Agent & Fleet Coherence); CONTINUOUS_CONTEXT refreshed.
-- singularity-operator **v0.5.61**: priority_above_mean_count + full version parity.
-- singularity-operator **v0.5.60**: continuous_roi_rank surfaces effective_priority_score / runway_bias_factor.
+- Stale PR #50 (old 0.5.58 runway_bias) closed as superseded by main.
 - Continuous Auto-Evolve success streak on public runners.
 
 ## Recommended Architecture Adjustments
 - Keep singularity-operator + AI-Collaboration-Hub as the primary never-pausing engines.
 - Prefer `workflow_dispatch` over frequent cron on private repos.
-- Next: execute or surface the top currency experiment concrete step; resolve any remaining dirty Dependabot PRs only when clean/green.
+- Next: maintain offer surface accuracy; optional tag v1.0.8 / v0.5.62 after green CI if release assets desired.
 
 ## How free AIs stay connected
 - Shared free provider pool across the core repos
