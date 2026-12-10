@@ -43,23 +43,23 @@ Success Criteria:
 
 ---
 
-## Phase 5 — Agent & Fleet Coherence (new)
+## Phase 5 — Agent & Fleet Coherence
 
 Priority: High
 
 Objectives:
 
-- Canonical agent.md instructions for all AI operators (this release)
-- Continuous_CONTEXT freshness + public-first policy enforcement
-- Real currency delivery (human-visible next action from live ranking; system tracks via ledger only on evidence)
+- Canonical agent.md instructions for all AI operators ✅
+- Continuous_CONTEXT freshness + public-first policy enforcement ✅ (2026-12-10)
+- Real currency delivery (human-visible next action from live ranking; system tracks via ledger only on evidence) — signal live at wealth v1.0.8
 - IncompletePath heal loops + maintenance crew soft events
 - Version parity + release discipline as permanent habit
 
 ---
 
-## Current Priority Stack (2026-12-07)
+## Current Priority Stack (2026-12-10)
 
-1. Real currency delivery (act on top experiment from zero-cost-wealth-playbook-tool signals; surface concrete human next step)
+1. Real currency delivery — top experiment **setup-session-offer** ($149) from zero-cost-wealth-playbook-tool v1.0.8 (signal refreshed today). Keep surface accurate; convert only on real inbound/payment.
 2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes)
 3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first)
 4. Ecosystem integration (Third Door / Nexus, shared telemetry)
@@ -68,4 +68,5 @@ Objectives:
 ## Version Direction
 
 - v0.5.61: priority_above_mean_count + full parity
-- v0.5.62 (this cycle): agent.md + roadmap refresh + continuous context currency alignment
+- v0.5.62: agent.md + roadmap Phase 5 + continuous context currency alignment
+- Next: maintain currency signal freshness; optional tag/release when CI green
