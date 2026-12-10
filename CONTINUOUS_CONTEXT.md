@@ -10,11 +10,11 @@ Private repos consume limited GitHub Actions minutes (Free plan ~2,000 Linux min
 
 ## Fleet (always in scope)
 - `eric847b/AI-Collaboration-Hub` — public — FreeAIRotator + suite + CI Self-Heal (prefer for continuous work)
-- `eric847b/singularity-operator` — public — FreeAIClient + Auto-Evolve — **v0.5.62** (agent.md + roadmap Phase 5)
+- `eric847b/singularity-operator` — public — FreeAIClient + Auto-Evolve — **v0.5.62** (agent.md + roadmap Phase 5; release assets published)
 - `eric847b/autonomous-github-agent` — **private** — control plane / Catalyst (keep light; avoid frequent schedules)
 - `eric847b/collabhub-modules` — public
 - `eric847b/modular-hub-modernization` — public
-- `eric847b/zero-cost-wealth-playbook-tool` — public — **v1.0.8** — currency path: tracker, runway, experiment rank/suggest, quote; top experiment: setup-session-offer @ 49.67 (signal refreshed 2026-12-10)
+- `eric847b/zero-cost-wealth-playbook-tool` — public — **v1.0.8** — currency path: tracker, runway, experiment rank/suggest, quote; top experiment: setup-session-offer @ 49.67 (signal refreshed 2026-12-10). Latest GitHub Release still v1.0.0 — tag v1.0.8 when ready for assets.
 
 ## Free AI Pool (never pause)
 1. Local first (Ollama / LM Studio / LocalAI) — permanent free
@@ -37,14 +37,14 @@ Your choice. Highest-return root action first. Improve zero-cost continuous deve
 
 ## Recent measurable progress
 - zero-cost-wealth-playbook-tool **v1.0.8**: CURRENCY_STATUS.md refreshed 2026-12-10; VERSION + README parity; top experiment confirmed.
-- singularity-operator **v0.5.62**: agent.md created; ROADMAP Phase 5 (Agent & Fleet Coherence); CONTINUOUS_CONTEXT refreshed.
-- Stale PR #50 (old 0.5.58 runway_bias) closed as superseded by main.
+- singularity-operator **v0.5.62**: agent.md created; ROADMAP Phase 5 (Agent & Fleet Coherence); CONTINUOUS_CONTEXT refreshed; release assets already on GitHub.
+- Stale PR #50 (old 0.5.58 runway_bias) still open — commented as superseded by main; safe to close.
 - Continuous Auto-Evolve success streak on public runners.
 
 ## Recommended Architecture Adjustments
 - Keep singularity-operator + AI-Collaboration-Hub as the primary never-pausing engines.
 - Prefer `workflow_dispatch` over frequent cron on private repos.
-- Next: maintain offer surface accuracy; optional tag v1.0.8 / v0.5.62 after green CI if release assets desired.
+- Next: maintain offer surface accuracy; close PR #50 when convenient; optional tag wealth `v1.0.8` for matching release assets.
 
 ## How free AIs stay connected
 - Shared free provider pool across the core repos
