@@ -37,13 +37,13 @@ You are operating inside the Singularity Operator system. Every action must adva
 4. Commit messages must state the *why* and link to the goal (currency path, autonomy, free-AI reliability, etc.).
 5. After shipping, surface 2–4 concrete next highest-ROI prompts.
 
-## Current Priority Stack (2026-12-07)
+## Current Priority Stack (2026-12-10)
 
-1. Real currency delivery loop (top experiment from zero-cost-wealth-playbook-tool signals)
-2. Public-first continuous Auto-Evolve + quality gates
-3. Free AI capacity expansion and reliability (FreeAIClient failover)
+1. **Real currency delivery** — top experiment `setup-session-offer` ($149, score 49.67) from zero-cost-wealth-playbook-tool **v1.0.8** (signal refreshed 2026-12-10). Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
+2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes)
+3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first)
 4. Ecosystem integration (Third Door / Nexus deeper interfaces, shared telemetry)
-5. Documentation and agent instruction freshness (this file, ROADMAP, CONTINUOUS_CONTEXT)
+5. Agent instruction & documentation freshness (this file, ROADMAP, CONTINUOUS_CONTEXT)
 
 ## What Not To Do
 
