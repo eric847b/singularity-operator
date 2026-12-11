@@ -1,6 +1,6 @@
 # Continuous Free-AI Context & Roadmap
 
-**Last updated:** 2026-12-10  
+**Last updated:** 2026-12-11  
 **Purpose:** Keep free AIs (local + Pollinations no-key + free tiers) fully context-aware and connected to everything they need while they add software and fix things continuously.
 
 ## Hard Constraint (2026-10-15, still active)
@@ -28,7 +28,7 @@ Private repos consume limited GitHub Actions minutes (Free plan ~2,000 Linux min
 Your choice. Highest-return root action first. Improve zero-cost continuous development, free AI capacity, currency/wealth path, and software that fixes itself. Keep full context of the fleet. Respect private Actions minute limit — prefer public repos and local runners. Produce real measurable progress. Follow agent.md.
 ```
 
-## Current High-ROI Themes (updated 2026-12-10)
+## Current High-ROI Themes (updated 2026-12-11)
 1. **Real currency delivery** — top experiment remains setup-session-offer ($149). Signal refreshed; keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
 2. **Public-first continuous loops** — keep Auto-Evolve, ROI, quality gates, free-AI refinement on public repos only.
 3. **Agent coherence** — agent.md is the canonical instruction set for every AI operator on singularity-operator.
@@ -38,13 +38,13 @@ Your choice. Highest-return root action first. Improve zero-cost continuous deve
 ## Recent measurable progress
 - zero-cost-wealth-playbook-tool **v1.0.8**: CURRENCY_STATUS.md refreshed 2026-12-10; VERSION + README parity; top experiment confirmed.
 - singularity-operator **v0.5.62**: agent.md created; ROADMAP Phase 5 (Agent & Fleet Coherence); CONTINUOUS_CONTEXT refreshed; release assets already on GitHub.
-- Stale PR #50 (old 0.5.58 runway_bias) still open — commented as superseded by main; safe to close.
-- Continuous Auto-Evolve success streak on public runners.
+- Stale PR #50 (old 0.5.58 runway_bias) closed (superseded by main).
+- Continuous Auto-Evolve success streak on public runners (latest runs successful).
 
 ## Recommended Architecture Adjustments
 - Keep singularity-operator + AI-Collaboration-Hub as the primary never-pausing engines.
 - Prefer `workflow_dispatch` over frequent cron on private repos.
-- Next: maintain offer surface accuracy; close PR #50 when convenient; optional tag wealth `v1.0.8` for matching release assets.
+- Next: maintain offer surface accuracy; optional tag wealth `v1.0.8` for matching release assets; keep Auto-Evolve looping.
 
 ## How free AIs stay connected
 - Shared free provider pool across the core repos
