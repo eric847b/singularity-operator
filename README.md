@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.63
+# Singularity Operator v0.5.64
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator.
 
@@ -37,6 +37,8 @@ Seamless failover — work never pauses on rate limits or missing keys.
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.64 adds `priority_std_dev` for distribution spread insight into ranking concentration.
+
 v0.5.63 adds `priority_below_mean_count` + `priority_concentration_ratio` to currency ranking mass insight.
 
 v0.5.62 adds `agent.md` canonical AI operator instructions; ROADMAP Phase 5 (Agent & Fleet Coherence); CONTINUOUS_CONTEXT refreshed to 2026-12-07.
@@ -51,13 +53,17 @@ v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored 
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.63 lands, publish the matching tag:
+After v0.5.64 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.63
-git push origin v0.5.63
+git tag v0.5.64
+git push origin v0.5.64
 ```
+
+## What's New in v0.5.64
+- `priority_std_dev` for distribution spread insight into ranking concentration
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md
 
 ## What's New in v0.5.63
 - `priority_below_mean_count` + `priority_concentration_ratio` for currency ranking mass insight
@@ -79,4 +85,4 @@ git push origin v0.5.63
 - Cleared leftover 0.5.22 identity strings in orchestrator get_status / footer
 - Version parity across VERSION, pyproject, __init__, README
 
-*Status: v0.5.63 continuous upgrade; tag after CI.*
+*Status: v0.5.64 continuous upgrade; tag after CI.*
