@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.66: Metrics already computed; orchestrator now surfaces them on continuous_roi_rank (#43).
 v0.5.65: Add priority_variance for ranking dispersion insight into concentration (#43). Version parity.
 v0.5.64: Add priority_std_dev for distribution spread insight into ranking concentration (#43). Version parity.
 v0.5.63: Restored full implementation after PLACEHOLDER regression.
@@ -69,7 +70,7 @@ def plan_next_action(
     top_score = signal.get("top_score") or pick.get("top_score")
     runway_weeks = signal.get("runway_weeks")
 
-    # Simple concentration / bias metrics for ranking insight
+    # Concentration / bias metrics for ranking insight
     scores = [p.get("priority_score", 0) for p in EXPERIMENT_PLAYBOOK.values()]
     mean_score = sum(scores) / len(scores) if scores else 0
     priority_above_mean_count = sum(1 for s in scores if s > mean_score)
