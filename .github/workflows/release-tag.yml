@@ -1,0 +1,58 @@
+name: Release Tag
+
+# Creates the vX.Y.Z release tag from VERSION and dispatches the Release
+# workflow. Tags pushed with GITHUB_TOKEN do not trigger tag-push workflows,
+# so the Release workflow is dispatched explicitly (workflow_dispatch is
+# exempt from that restriction). Idempotent: if the tag already exists it
+# is left untouched and the Release workflow is still dispatched; the
+# Release workflow's verify-version job re-checks version parity and the
+# tag target before building anything.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Create release tag from VERSION
+        id: tag
+        run: |
+          set -euo pipefail
+          v="$(tr -d '[:space:]' < VERSION)"
+          test -n "$v"
+          case "$v" in
+            *[!0-9A-Za-z.+-]*)
+              echo "VERSION contains unexpected characters: $v" >&2
+              exit 1
+              ;;
+          esac
+          tag="v$v"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            echo "Tag $tag already exists; leaving it untouched."
+          else
+            git tag "$tag"
+            git push origin "refs/tags/$tag"
+            echo "Created and pushed tag $tag at $(git rev-parse HEAD)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Dispatch Release workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh workflow run release.yml --ref main -f tag="$TAG"
+          echo "Dispatched Release workflow for $TAG"
