@@ -1,4 +1,5 @@
-"""SingularityOrchestrator v0.5.60 - surface effective_priority_score on continuous_roi_rank results (#43).
+"""SingularityOrchestrator v0.5.66 - surface priority concentration metrics on continuous_roi_rank (#43).
+v0.5.60 - surface effective_priority_score on continuous_roi_rank results (#43).
 v0.5.59 - continuous_roi_rank records effective_priority_score (#43).
 v0.5.57 - Wire wealth runway into continuous_roi_rank (#43).
 
@@ -246,6 +247,11 @@ class SingularityOrchestrator:
                     "runway_bias_factor": _action.get("runway_bias_factor"),
                     "effective_priority_score": _action.get("effective_priority_score"),
                     "top_priority_score": _action.get("top_priority_score"),
+                    "priority_above_mean_count": _action.get("priority_above_mean_count"),
+                    "priority_below_mean_count": _action.get("priority_below_mean_count"),
+                    "priority_concentration_ratio": _action.get("priority_concentration_ratio"),
+                    "priority_std_dev": _action.get("priority_std_dev"),
+                    "priority_variance": _action.get("priority_variance"),
                     "aga_currency_parity": cur.get("aga_parity"),
                     "api_core_remaining": aga.get("api_core_remaining"),
                     "monthly_refill_days": aga.get("monthly_refill_days"),
@@ -253,6 +259,7 @@ class SingularityOrchestrator:
                     "note": (
                         f"HARD BIAS to currency fleet top experiment '{top_exp}' "
                         f"(score={top_score}, eff_pri={_action.get('effective_priority_score')}, "
+                        f"conc_ratio={_action.get('priority_concentration_ratio')}, var={_action.get('priority_variance')}, "
                         f"runway_weeks={cur.get('runway_weeks')}, weekly_net={cur.get('weekly_net')}). "
                         f"Autonomous surface/signals only. Draft-only; no force-merge. Never simulate income."
                         if prefer_currency
@@ -278,6 +285,9 @@ class SingularityOrchestrator:
                     "effective_priority_score": pick.get("effective_priority_score"),
                     "runway_bias_factor": pick.get("runway_bias_factor"),
                     "top_priority_score": pick.get("top_priority_score"),
+                    "priority_concentration_ratio": pick.get("priority_concentration_ratio"),
+                    "priority_variance": pick.get("priority_variance"),
+                    "priority_std_dev": pick.get("priority_std_dev"),
                     "aga_parity": cur.get("aga_parity"),
                     "stored_key": key,
                     "parent_key": self.last_currency_key,
@@ -384,51 +394,33 @@ class SingularityOrchestrator:
         usage_bit = ""
         if aga.get("api_core_remaining") is not None or aga.get("monthly_refill_days") is not None:
             usage_bit = (
-                f"api_core_rem={aga.get('api_core_remaining', '?')}/"
-                f"{aga.get('api_core_limit', '?')} "
-                f"refill_days={aga.get('monthly_refill_days', '?')} "
+                f"api_core={aga.get('api_core_remaining')}/{aga.get('api_core_limit')} "
+                f"refill_days={aga.get('monthly_refill_days')} "
             )
-        fa_bit = ""
-        if fa:
-            fa_bit = (
-                f"free_ai_avail={fa.get('available', [])} "
-                f"free_only={fa.get('free_only', True)} "
+        cur_bit = ""
+        if cur or act:
+            cur_bit = (
+                f"cur={cur.get('top_experiment') or act.get('experiment_id')} "
+                f"score={cur.get('top_score') or act.get('effective_priority_score')} "
+                f"eff={pick.get('effective_priority_score')} "
+                f"conc={pick.get('priority_concentration_ratio')} "
             )
-        cur_bit = (
-            f"currency={cur.get('version', '?')} prefer={cur.get('preferred_currency_path', False)} "
-            f"top_exp={cur.get('top_experiment', '?')} top_score={cur.get('top_score', '?')} "
-            f"parity={cur.get('aga_parity', '?')} "
-            if cur else ""
-        )
-        act_bit = f"next={act.get('experiment_id', '?')} " if act else ""
+        fa_bit = f"free_ai={fa.get('available')} " if fa else ""
         return (
-            f"[{_utc_now()}] cycle={self.cycle_count} improvements={self.improver.improvements_made} "
-            f"seqs={h.get('sequences', 0)} emb={h.get('embeddings', 0)} llm={self.db.metrics.get('llm_calls', 0)} "
-            f"chaos={self.chaos.experiments_run}/{self.chaos.resilience_score:.0f} "
-            f"serendipity={self.serendipity.captures}/{self.serendipity.connections_found} "
-            f"{aga_bit}{usage_bit}{fa_bit}{cur_bit}{act_bit}"
-            f"roi_ranks={self.metrics.get('roi_ranks', 0)} currency_signals={self.metrics.get('currency_signals', 0)} "
-            f"currency_actions={self.metrics.get('currency_actions', 0)} "
-            f"agent_proposals={self.metrics.get('agent_proposals', 0)} "
-            f"aga_ingests={self.gh.metrics.get('aga_ingests', 0)} fleet_syncs={self.metrics.get('fleet_syncs', 0)} | "
-            f"{self.improver.learning_summary_line()} | {self.chaos.summary_line()} | {self.serendipity.summary_line()}"
+            f"SingularityOrchestrator v0.5.66 cycles={self.metrics.get('cycles')} "
+            f"imp={self.metrics.get('improvements')} roi_ranks={self.metrics.get('roi_ranks')} "
+            f"{aga_bit}{usage_bit}{cur_bit}{fa_bit}"
+            f"db={h.get('total_sequences', '?')}"
         )
 
     def get_status(self) -> Dict[str, Any]:
         return {
-            "version": "0.5.60",
-            "cycles": self.cycle_count,
-            "db_health": self.db.get_health_snapshot(),
-            "aga_feedback": self.last_aga,
-            "roi_pick": self.last_roi_pick,
-            "currency": self.last_currency,
-            "currency_action": self.last_currency_action,
-            "free_ai_status": self.last_free_ai_status,
-            "proposal_report": self.last_proposal_report,
-            "metrics": self.metrics,
-            "gh_metrics": self.gh.get_metrics(),
-            "last_summary": self.last_summary or self.evolution_summary(),
+            "version": "0.5.66",
+            "cycle_count": self.cycle_count,
+            "metrics": self.metrics.copy(),
+            "last_summary": self.last_summary,
+            "last_roi_pick": self.last_roi_pick,
+            "last_currency": self.last_currency,
+            "last_currency_action": self.last_currency_action,
+            "last_free_ai_status": self.last_free_ai_status,
         }
-
-
-print("SingularityOrchestrator v0.5.60 - effective_priority on rank results + identity parity")
