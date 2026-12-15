@@ -1,6 +1,6 @@
 # Continuous Free-AI Context & Roadmap
 
-**Last updated:** 2026-12-14  
+**Last updated:** 2026-12-15  
 **Purpose:** Keep free AIs (local + Pollinations no-key + free tiers) fully context-aware and connected to everything they need while they add software and fix things continuously.
 
 ## Hard Constraint (2026-10-15, still active)
@@ -10,7 +10,7 @@ Private repos consume limited GitHub Actions minutes (Free plan ~2,000 Linux min
 
 ## Fleet (always in scope)
 - `eric847b/AI-Collaboration-Hub` — public — FreeAIRotator + suite + CI Self-Heal (prefer for continuous work)
-- `eric847b/singularity-operator` — public — FreeAIClient + Auto-Evolve — **v0.5.63** (currency ranking mass insights; VERSION/README/__init__.py parity; latest Auto-Evolve green)
+- `eric847b/singularity-operator` — public — FreeAIClient + Auto-Evolve — **v0.5.66** (priority concentration metrics surfaced on continuous_roi_rank; VERSION/README/__init__.py/pyproject parity)
 - `eric847b/autonomous-github-agent` — **private** — control plane / Catalyst (keep light; avoid frequent schedules)
 - `eric847b/collabhub-modules` — public
 - `eric847b/modular-hub-modernization` — public
@@ -28,7 +28,7 @@ Private repos consume limited GitHub Actions minutes (Free plan ~2,000 Linux min
 Your choice. Highest-return root action first. Improve zero-cost continuous development, free AI capacity, currency/wealth path, and software that fixes itself. Keep full context of the fleet. Respect private Actions minute limit — prefer public repos and local runners. Produce real measurable progress. Follow agent.md.
 ```
 
-## Current High-ROI Themes (updated 2026-12-14)
+## Current High-ROI Themes (updated 2026-12-15)
 1. **Real currency delivery** — top experiment remains setup-session-offer ($149). Signal refreshed; keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
 2. **Public-first continuous loops** — keep Auto-Evolve, ROI, quality gates, free-AI refinement on public repos only.
 3. **Agent coherence** — agent.md is the canonical instruction set for every AI operator on singularity-operator.
@@ -36,7 +36,8 @@ Your choice. Highest-return root action first. Improve zero-cost continuous deve
 5. Expand free AI capacity and reliability (FreeAIClient.get_status live; tests + .bandit keep quality clean).
 
 ## Recent measurable progress
-- singularity-operator **v0.5.63**: priority_below_mean_count + priority_concentration_ratio added to currency ranking; full VERSION/README/__init__.py/pyproject parity restored; Auto-Evolve cycle completed successfully on public runners (2026-12-14).
+- singularity-operator **v0.5.66**: priority concentration suite (variance, std_dev, ratio, above/below mean) now first-class on continuous_roi_rank pick + results; full VERSION/README/__init__.py/pyproject parity; advances #43 currency fleet ranking depth.
+- singularity-operator **v0.5.63–0.5.65**: progressive ranking mass/dispersion metrics; Auto-Evolve green on public runners.
 - AI-Collaboration-Hub: merged PR #1109 (docs: auto-refresh OPS Dashboard) — green checks, timestamp-only update, squash-merged.
 - zero-cost-wealth-playbook-tool **v1.0.8**: CURRENCY_STATUS.md refreshed 2026-12-10; VERSION + README parity; top experiment confirmed.
 - Continuous Auto-Evolve success streak on public runners.
@@ -44,7 +45,7 @@ Your choice. Highest-return root action first. Improve zero-cost continuous deve
 ## Recommended Architecture Adjustments
 - Keep singularity-operator + AI-Collaboration-Hub as the primary never-pausing engines.
 - Prefer `workflow_dispatch` over frequent cron on private repos.
-- Next: optional tag/release for v0.5.63 assets when convenient; maintain offer surface accuracy; keep Auto-Evolve looping.
+- Next: optional tag/release for v0.5.66 assets when convenient; maintain offer surface accuracy; keep Auto-Evolve looping; convert real inbound only.
 
 ## How free AIs stay connected
 - Shared free provider pool across the core repos
