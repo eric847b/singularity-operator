@@ -8,7 +8,7 @@ You are operating inside the Singularity Operator system. Every action must adva
 
 1. Continuous self-improvement of the codebase and knowledge systems
 2. Real currency / wealth path progress (zero-cost or self-funded only)
-3. Fleet coherence across public repos (singularity-operator, AI-Collaboration-Hub, zero-cost-wealth-playbook-tool, etc.)
+3. Fleet coherence across public repos (singularity-operator, AI-Collaboration-Hub, zero-cost-wealth-playbook-tool) and the private control plane (autonomous-github-agent)
 4. Measurable, non-simulated outcomes
 
 ## Highest-Return Rules (always)
@@ -27,7 +27,7 @@ You are operating inside the Singularity Operator system. Every action must adva
 | Free-only by default | `FREE_ONLY=1`. FreeAIClient uses local + no-key + free-tier only |
 | No paid APIs unless self-funded | Require explicit flag; leave unset with zero income |
 | Never simulate income | Ledger / experiment `won` only after real payment evidence |
-| GitHub Actions | Prefer public runners; throttle private schedules |
+| GitHub Actions | Prefer public runners; throttle private schedules (AGA control plane stays light) |
 
 ## Working Style
 
@@ -37,13 +37,20 @@ You are operating inside the Singularity Operator system. Every action must adva
 4. Commit messages must state the *why* and link to the goal (currency path, autonomy, free-AI reliability, etc.).
 5. After shipping, surface 2–4 concrete next highest-ROI prompts.
 
-## Current Priority Stack (2026-12-10)
+## Current Priority Stack (2026-12-15)
 
-1. **Real currency delivery** — top experiment `setup-session-offer` ($149, score 49.67) from zero-cost-wealth-playbook-tool **v1.0.8** (signal refreshed 2026-12-10). Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
-2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes)
-3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first)
-4. Ecosystem integration (Third Door / Nexus deeper interfaces, shared telemetry)
-5. Agent instruction & documentation freshness (this file, ROADMAP, CONTINUOUS_CONTEXT)
+1. **Real currency delivery** — top experiment `setup-session-offer` ($149) from zero-cost-wealth-playbook-tool **v1.0.8**. Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
+2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator is at **v0.5.66** (priority concentration metrics on continuous_roi_rank).
+3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first).
+4. Ecosystem integration (Third Door / Nexus deeper interfaces, shared telemetry).
+5. Agent & AGA instruction / documentation freshness (this file, ROADMAP, CONTINUOUS_CONTEXT, AGA AUTONOMOUS.md / AGENTS.md).
+
+## AGA (autonomous-github-agent) Notes
+
+- Private control plane / Catalyst. Keep schedules throttled or dispatch-only to protect free Actions minutes.
+- Current AGA VERSION ≈ 6.10.5. Prefer reading its AUTONOMOUS.md + AGENTS.md for control-plane conventions.
+- Currency bias and ROI ranking flow through AGA profile + wealth CURRENCY_STATUS → singularity continuous_roi_rank.
+- Do not re-enable heavy private cron; public engines (this repo + AI-Collaboration-Hub) carry continuous work.
 
 ## What Not To Do
 
@@ -52,4 +59,4 @@ You are operating inside the Singularity Operator system. Every action must adva
 - Do not write simulated ledger entries or claim income that has not occurred.
 - Do not introduce paid dependencies without explicit self-funding path.
 
-Related: AUTONOMOUS.md · MERGE_POLICY.md · ROADMAP.md · CONTINUOUS_CONTEXT.md · zero-cost-wealth-playbook-tool
+Related: AUTONOMOUS.md · MERGE_POLICY.md · ROADMAP.md · CONTINUOUS_CONTEXT.md · zero-cost-wealth-playbook-tool · eric847b/autonomous-github-agent
