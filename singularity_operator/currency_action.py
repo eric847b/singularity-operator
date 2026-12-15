@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.65: Add priority_variance for ranking dispersion insight into concentration (#43). Version parity.
 v0.5.64: Add priority_std_dev for distribution spread insight into ranking concentration (#43). Version parity.
 v0.5.63: Restored full implementation after PLACEHOLDER regression.
 Supports priority_below_mean_count + priority_concentration_ratio ranking insight.
@@ -77,6 +78,7 @@ def plan_next_action(
         priority_above_mean_count / max(len(scores), 1)
     )
     priority_std_dev = statistics.pstdev(scores) if len(scores) > 1 else 0.0
+    priority_variance = statistics.pvariance(scores) if len(scores) > 1 else 0.0
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -99,6 +101,7 @@ def plan_next_action(
         "priority_below_mean_count": priority_below_mean_count,
         "priority_concentration_ratio": round(priority_concentration_ratio, 3),
         "priority_std_dev": round(priority_std_dev, 3),
+        "priority_variance": round(priority_variance, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
