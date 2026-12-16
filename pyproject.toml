@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "singularity-operator"
-version = "0.5.66"
+version = "0.5.67"
 description = "Ultimate self-improving AI (Singularity Operator): EverythingDB + SelfImprover + Orchestrator + FreeAIClient + continuous ROI ranking + effective_priority_score + runway_bias_factor + priority concentration metrics (variance/std_dev/ratio) + currency fleet signal + agent.md canonical instructions + Phase 5 Agent & Fleet Coherence."
 authors = [{name = "Eric (Mufnluvn)"}]
 readme = "README.md"
