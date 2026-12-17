@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.68: Add priority_median for ranking central tendency insight (#43). Version parity.
 v0.5.67: Add priority_range (max-min) for ranking spread insight (#43). Version parity.
 v0.5.66: Metrics already computed; orchestrator now surfaces them on continuous_roi_rank (#43).
 v0.5.65: Add priority_variance for ranking dispersion insight into concentration (#43). Version parity.
@@ -82,6 +83,7 @@ def plan_next_action(
     priority_std_dev = statistics.pstdev(scores) if len(scores) > 1 else 0.0
     priority_variance = statistics.pvariance(scores) if len(scores) > 1 else 0.0
     priority_range = (max(scores) - min(scores)) if scores else 0.0
+    priority_median = statistics.median(scores) if scores else 0.0
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -106,6 +108,7 @@ def plan_next_action(
         "priority_std_dev": round(priority_std_dev, 3),
         "priority_variance": round(priority_variance, 3),
         "priority_range": round(priority_range, 3),
+        "priority_median": round(priority_median, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
