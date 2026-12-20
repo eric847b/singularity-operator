@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.69
+# Singularity Operator v0.5.70
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator.
 
@@ -37,6 +37,8 @@ Seamless failover — work never pauses on rate limits or missing keys.
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.70 adds `priority_skewness` for ranking asymmetry insight on continuous_roi_rank results.
+
 v0.5.69 adds `priority_iqr` (interquartile range) metric to currency action ranking insight for continuous_roi_rank.
 
 v0.5.68 adds `priority_median` metric to currency action ranking insight for continuous_roi_rank.
@@ -63,13 +65,17 @@ v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored 
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.69 lands, publish the matching tag:
+After v0.5.70 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.69
-git push origin v0.5.69
+git tag v0.5.70
+git push origin v0.5.70
 ```
+
+## What's New in v0.5.70
+- Add `priority_skewness` for ranking asymmetry insight on continuous_roi_rank results
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md
 
 ## What's New in v0.5.69
 - Add `priority_iqr` (interquartile range) metric to currency action ranking insight for continuous_roi_rank
@@ -115,4 +121,4 @@ git push origin v0.5.69
 - Cleared leftover 0.5.22 identity strings in orchestrator get_status / footer
 - Version parity across VERSION, pyproject, __init__, README
 
-*Status: v0.5.69 continuous upgrade; tag after CI.*
+*Status: v0.5.70 continuous upgrade; tag after CI.*
