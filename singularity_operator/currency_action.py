@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.70: Add priority_skewness for ranking asymmetry insight on continuous_roi_rank results (#43). Version parity.
 v0.5.69: Add priority_iqr (interquartile range) for ranking middle-50% spread insight (#43). Version parity.
 v0.5.68: Add priority_median for ranking central tendency insight (#43). Version parity.
 v0.5.67: Add priority_range (max-min) for ranking spread insight (#43). Version parity.
@@ -91,6 +92,10 @@ def plan_next_action(
         priority_iqr = q3 - q1
     else:
         priority_iqr = 0.0
+    # Skewness: (mean - median) / std_dev for asymmetry insight (positive = right skew)
+    priority_skewness = 0.0
+    if priority_std_dev > 0:
+        priority_skewness = (mean_score - priority_median) / priority_std_dev
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -117,6 +122,7 @@ def plan_next_action(
         "priority_range": round(priority_range, 3),
         "priority_median": round(priority_median, 3),
         "priority_iqr": round(priority_iqr, 3),
+        "priority_skewness": round(priority_skewness, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
