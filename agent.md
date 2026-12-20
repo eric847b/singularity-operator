@@ -37,10 +37,10 @@ You are operating inside the Singularity Operator system. Every action must adva
 4. Commit messages must state the *why* and link to the goal (currency path, autonomy, free-AI reliability, etc.).
 5. After shipping, surface 2–4 concrete next highest-ROI prompts.
 
-## Current Priority Stack (2026-12-15)
+## Current Priority Stack (2026-12-20)
 
-1. **Real currency delivery** — top experiment `setup-session-offer` ($149) from zero-cost-wealth-playbook-tool **v1.0.8**. Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
-2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator is at **v0.5.66** (priority concentration metrics on continuous_roi_rank).
+1. **Real currency delivery** — top experiment `setup-session-offer` ($149) from zero-cost-wealth-playbook-tool **v1.0.8**. Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence. Signal last refreshed 2026-12-13T23:20Z.
+2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator is at **v0.5.69** (priority_iqr + concentration metrics on continuous_roi_rank; tag + release live).
 3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first).
 4. Ecosystem integration (Third Door / Nexus deeper interfaces, shared telemetry).
 5. Agent & AGA instruction / documentation freshness (this file, ROADMAP, CONTINUOUS_CONTEXT, AGA AUTONOMOUS.md / AGENTS.md).
