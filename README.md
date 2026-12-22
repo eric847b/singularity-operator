@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.71
+# Singularity Operator v0.5.72
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator.
 
@@ -37,6 +37,8 @@ Seamless failover — work never pauses on rate limits or missing keys.
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.72 adds `priority_kurtosis` for ranking peakedness insight on continuous_roi_rank results.
+
 v0.5.71 surfaces the full priority concentration suite (range/median/iqr/skewness + prior) on continuous_roi_rank results.
 
 v0.5.70 adds `priority_skewness` for ranking asymmetry insight on continuous_roi_rank results.
@@ -67,13 +69,17 @@ v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored 
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.71 lands, publish the matching tag:
+After v0.5.72 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.71
-git push origin v0.5.71
+git tag v0.5.72
+git push origin v0.5.72
 ```
+
+## What's New in v0.5.72
+- Add `priority_kurtosis` for ranking peakedness insight on continuous_roi_rank results
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md
 
 ## What's New in v0.5.71
 - Surface full priority concentration suite (range, median, iqr, skewness + prior metrics) on continuous_roi_rank results in orchestrator
@@ -127,4 +133,4 @@ git push origin v0.5.71
 - Cleared leftover 0.5.22 identity strings in orchestrator get_status / footer
 - Version parity across VERSION, pyproject, __init__, README
 
-*Status: v0.5.71 continuous upgrade; full metrics surface on continuous_roi_rank; tag + release next.*
+*Status: v0.5.72 continuous upgrade; full metrics surface on continuous_roi_rank including kurtosis; tag + release next.*
