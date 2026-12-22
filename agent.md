@@ -40,7 +40,7 @@ You are operating inside the Singularity Operator system. Every action must adva
 ## Current Priority Stack (2026-12-21)
 
 1. **Real currency delivery** — top experiment `setup-session-offer` ($149) from zero-cost-wealth-playbook-tool **v1.0.8**. Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence. Signal last refreshed 2026-12-13T23:20Z.
-2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator is at **v0.5.70** (priority_skewness + concentration metrics on continuous_roi_rank; tag + release live).
+2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator is at **v0.5.71** (full concentration suite range/median/iqr/skewness + prior surfaced on continuous_roi_rank; version parity).
 3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first).
 4. Ecosystem integration (Third Door / Nexus deeper interfaces, shared telemetry).
 5. Agent & AGA instruction / documentation freshness (this file, ROADMAP, CONTINUOUS_CONTEXT, AGA AUTONOMOUS.md / AGENTS.md).
