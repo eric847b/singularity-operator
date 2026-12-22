@@ -10,7 +10,7 @@ Private repos consume limited GitHub Actions minutes (Free plan ~2,000 Linux min
 
 ## Fleet (always in scope)
 - `eric847b/AI-Collaboration-Hub` — public — FreeAIRotator + suite + CI Self-Heal (prefer for continuous work)
-- `eric847b/singularity-operator` — public — FreeAIClient + Auto-Evolve — **v0.5.70** (priority_skewness + full concentration suite on continuous_roi_rank; tag + release published; full version parity)
+- `eric847b/singularity-operator` — public — FreeAIClient + Auto-Evolve — **v0.5.71** (full concentration suite range/median/iqr/skewness + prior surfaced on continuous_roi_rank; version parity)
 - `eric847b/autonomous-github-agent` — **private** — control plane / Catalyst **v6.10.5** (AGENTS.md + AUTONOMOUS.md aligned; keep light)
 - `eric847b/collabhub-modules` — public
 - `eric847b/modular-hub-modernization` — public
@@ -30,13 +30,13 @@ Your choice. Highest-return root action first. Improve zero-cost continuous deve
 
 ## Current High-ROI Themes (updated 2026-12-21)
 1. **Real currency delivery** — top experiment remains setup-session-offer ($149). Signal refreshed 2026-12-13; keep surface accurate; convert only on real inbound/payment. Ledger only on evidence.
-2. **Public-first continuous loops** — keep Auto-Evolve, ROI, quality gates, free-AI refinement on public repos only. Recent Auto-Evolve + ROI Status success on v0.5.70.
+2. **Public-first continuous loops** — keep Auto-Evolve, ROI, quality gates, free-AI refinement on public repos only. Recent Auto-Evolve + ROI Status success on v0.5.71.
 3. **Agent & AGA coherence** — agent.md + ROADMAP + AUTONOMOUS (SO) and AGENTS.md + AUTONOMOUS (AGA) aligned for current state.
 4. **Minimize private quota burn** — throttle CI, prefer workflow_dispatch on private repos.
 5. Expand free AI capacity and reliability (FreeAIClient.get_status live; tests + .bandit keep quality clean).
 
 ## Recent measurable progress
-- singularity-operator **v0.5.70**: priority_skewness metric + full version parity across VERSION/pyproject/__init__/README; tag and GitHub Release published; Auto-Evolve success streak continues (latest runs success on main@5eadf60).
+- singularity-operator **v0.5.71**: full priority concentration suite (range/median/iqr/skewness + prior) surfaced on continuous_roi_rank in orchestrator; version parity; Auto-Evolve success streak continues.
 - Continuous Auto-Evolve success streak on public runners.
 - zero-cost-wealth-playbook-tool **v1.0.8**: CURRENCY_STATUS.md refreshed 2026-12-13T23:20Z; top experiment confirmed setup-session-offer score 49.67.
 - AI-Collaboration-Hub continuous OPS Dashboard + Autonomous Agent + nexus-agent success.
