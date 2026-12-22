@@ -1,1 +1,152 @@
-PLACEHOLDER_WILL_REPLACE
+"""Currency experiment next-action planner (autonomous-safe).
+
+v0.5.72: Add priority_kurtosis for ranking peakedness insight on continuous_roi_rank (#43). Version parity.
+v0.5.71: Surface full concentration suite (range/median/iqr/skewness + prior) on continuous_roi_rank results in orchestrator (#43). Version parity.
+v0.5.70: Add priority_skewness for ranking asymmetry insight on continuous_roi_rank results (#43). Version parity.
+v0.5.69: Add priority_iqr (interquartile range) for ranking middle-50% spread insight (#43). Version parity.
+v0.5.68: Add priority_median for ranking central tendency insight (#43). Version parity.
+v0.5.67: Add priority_range (max-min) for ranking spread insight (#43). Version parity.
+v0.5.66: Metrics already computed; orchestrator now surfaces them on continuous_roi_rank (#43).
+v0.5.65: Add priority_variance for ranking dispersion insight into concentration (#43). Version parity.
+v0.5.64: Add priority_std_dev for distribution spread insight into ranking concentration (#43). Version parity.
+v0.5.63: Restored full implementation after PLACEHOLDER regression.
+Supports priority_below_mean_count + priority_concentration_ratio ranking insight.
+
+Turns top_experiment / top_score into a recorded next action with provenance.
+Autonomous mode: records and publishes; does not require human outreach to run.
+Never marks won without real payment — payment cannot be fabricated by the loop.
+"""
+
+from typing import Any, Dict, List, Optional
+import statistics
+
+EXPERIMENT_PLAYBOOK: Dict[str, Dict[str, Any]] = {
+    "setup-session-offer": {
+        "title": "Setup Session Offer",
+        "expected_revenue": 149,
+        "steps": [
+            "Surface offer on AI-Collaboration-Hub",
+            "Record signal + parent key",
+            "Draft-only; await real payment",
+        ],
+        "priority_score": 50.0,
+    },
+    "oss-inbound-help": {
+        "title": "OSS Inbound Help",
+        "expected_revenue": 99,
+        "steps": [
+            "Monitor inbound OSS signals",
+            "Rank by score",
+            "Draft response path",
+        ],
+        "priority_score": 49.5,
+    },
+    "template-pack-listing": {
+        "title": "Template Pack Listing",
+        "expected_revenue": 79,
+        "steps": [
+            "List template pack",
+            "Link from hub",
+            "Track conversion signal",
+        ],
+        "priority_score": 39.5,
+    },
+}
+
+DEFAULT_EXPERIMENT = "setup-session-offer"
+
+
+def plan_next_action(
+    currency_signal: Optional[Dict[str, Any]] = None,
+    roi_pick: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Plan the next autonomous currency action from signal / ROI pick."""
+    signal = currency_signal or {}
+    pick = roi_pick or {}
+
+    top_exp = (
+        signal.get("top_experiment")
+        or pick.get("top_experiment")
+        or DEFAULT_EXPERIMENT
+    )
+    if top_exp not in EXPERIMENT_PLAYBOOK:
+        top_exp = DEFAULT_EXPERIMENT
+
+    play = EXPERIMENT_PLAYBOOK[top_exp]
+    top_score = signal.get("top_score") or pick.get("top_score")
+    runway_weeks = signal.get("runway_weeks")
+
+    # Concentration / bias metrics for ranking insight
+    scores = [p.get("priority_score", 0) for p in EXPERIMENT_PLAYBOOK.values()]
+    mean_score = sum(scores) / len(scores) if scores else 0
+    priority_above_mean_count = sum(1 for s in scores if s > mean_score)
+    priority_below_mean_count = sum(1 for s in scores if s < mean_score)
+    priority_concentration_ratio = (
+        priority_above_mean_count / max(len(scores), 1)
+    )
+    priority_std_dev = statistics.pstdev(scores) if len(scores) > 1 else 0.0
+    priority_variance = statistics.pvariance(scores) if len(scores) > 1 else 0.0
+    priority_range = (max(scores) - min(scores)) if scores else 0.0
+    priority_median = statistics.median(scores) if scores else 0.0
+    # IQR: Q3 - Q1 for middle-50% spread
+    if len(scores) >= 4:
+        q1, q3 = statistics.quantiles(scores, n=4)[0], statistics.quantiles(scores, n=4)[2]
+        priority_iqr = q3 - q1
+    else:
+        priority_iqr = 0.0
+    # Skewness: (mean - median) / std_dev for asymmetry insight (positive = right skew)
+    priority_skewness = 0.0
+    if priority_std_dev > 0:
+        priority_skewness = (mean_score - priority_median) / priority_std_dev
+    # Kurtosis (excess): fourth moment based peakedness insight
+    priority_kurtosis = 0.0
+    if priority_std_dev > 0 and len(scores) > 1:
+        fourth_moment = sum(((s - mean_score) ** 4) for s in scores) / len(scores)
+        priority_kurtosis = (fourth_moment / (priority_std_dev ** 4)) - 3.0
+
+    runway_bias_factor = 1.0
+    if runway_weeks is not None and runway_weeks < 12:
+        runway_bias_factor = 1.25  # short runway boosts currency priority
+
+    effective_priority_score = (play.get("priority_score") or 0) * runway_bias_factor
+    top_priority_score = max(scores) if scores else 0
+
+    action = {
+        "experiment_id": top_exp,
+        "title": play["title"],
+        "expected_revenue": play["expected_revenue"],
+        "steps": play["steps"],
+        "top_score": top_score,
+        "priority_score": play.get("priority_score"),
+        "effective_priority_score": round(effective_priority_score, 2),
+        "top_priority_score": top_priority_score,
+        "runway_bias_factor": runway_bias_factor,
+        "priority_above_mean_count": priority_above_mean_count,
+        "priority_below_mean_count": priority_below_mean_count,
+        "priority_concentration_ratio": round(priority_concentration_ratio, 3),
+        "priority_std_dev": round(priority_std_dev, 3),
+        "priority_variance": round(priority_variance, 3),
+        "priority_range": round(priority_range, 3),
+        "priority_median": round(priority_median, 3),
+        "priority_iqr": round(priority_iqr, 3),
+        "priority_skewness": round(priority_skewness, 3),
+        "priority_kurtosis": round(priority_kurtosis, 3),
+        "mode": "autonomous",
+        "policy": {
+            "never_mark_won_without_payment": True,
+            "no_human_required": True,
+            "no_simulated_income": True,
+        },
+        "hub_handoff": {
+            "canonical_entry": "eric847b/AI-Collaboration-Hub",
+        },
+    }
+    return action
+
+
+def action_summary_line(action: Dict[str, Any]) -> str:
+    """One-line summary for logs / fleet sync."""
+    eid = action.get("experiment_id", "?")
+    mode = action.get("mode", "autonomous")
+    score = action.get("top_score") or action.get("effective_priority_score")
+    return f"currency_next: {eid} ({mode}) score={score}"
