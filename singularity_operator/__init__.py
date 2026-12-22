@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.70 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.71 - Ultimate self-improving AI system.
 
+v0.5.71: Surface full concentration suite (range/median/iqr/skewness + prior) on continuous_roi_rank results in orchestrator (#43). Version parity.
 v0.5.70: Add priority_skewness for ranking asymmetry insight on continuous_roi_rank results (#43). Version parity.
 v0.5.69: Add priority_iqr (interquartile range) for ranking middle-50% spread insight on continuous_roi_rank results (#43). Version parity.
 v0.5.68: Add priority_median for ranking central tendency insight on continuous_roi_rank results (#43). Version parity.
@@ -48,7 +49,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.70"
+__version__ = "0.5.71"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
