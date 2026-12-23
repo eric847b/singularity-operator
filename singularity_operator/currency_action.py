@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.73: Add priority_entropy for ranking diversity insight on continuous_roi_rank (#43). Version parity.
 v0.5.72: Add priority_kurtosis for ranking peakedness insight on continuous_roi_rank (#43). Version parity.
 v0.5.71: Surface full concentration suite (range/median/iqr/skewness + prior) on continuous_roi_rank results in orchestrator (#43). Version parity.
 v0.5.70: Add priority_skewness for ranking asymmetry insight on continuous_roi_rank results (#43). Version parity.
@@ -19,6 +20,8 @@ Never marks won without real payment — payment cannot be fabricated by the loo
 
 from typing import Any, Dict, List, Optional
 import statistics
+import math
+from collections import Counter
 
 EXPERIMENT_PLAYBOOK: Dict[str, Dict[str, Any]] = {
     "setup-session-offer": {
@@ -103,6 +106,15 @@ def plan_next_action(
     if priority_std_dev > 0 and len(scores) > 1:
         fourth_moment = sum(((s - mean_score) ** 4) for s in scores) / len(scores)
         priority_kurtosis = (fourth_moment / (priority_std_dev ** 4)) - 3.0
+    # Shannon entropy of priority score distribution for diversity / information-content insight
+    priority_entropy = 0.0
+    if scores:
+        counts = Counter(scores)
+        total = len(scores)
+        for count in counts.values():
+            p = count / total
+            if p > 0:
+                priority_entropy -= p * math.log2(p)
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -131,6 +143,7 @@ def plan_next_action(
         "priority_iqr": round(priority_iqr, 3),
         "priority_skewness": round(priority_skewness, 3),
         "priority_kurtosis": round(priority_kurtosis, 3),
+        "priority_entropy": round(priority_entropy, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
