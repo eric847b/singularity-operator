@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.75: Add priority_entropy_norm (0-1) for comparable diversity insight on continuous_roi_rank (#43). Version parity.
 v0.5.74: Surface priority_entropy on continuous_roi_rank results in orchestrator (#43). Version parity.
 v0.5.73: Add priority_entropy for ranking diversity insight on continuous_roi_rank (#43). Version parity.
 v0.5.72: Add priority_kurtosis for ranking peakedness insight on continuous_roi_rank (#43). Version parity.
@@ -116,6 +117,13 @@ def plan_next_action(
             p = count / total
             if p > 0:
                 priority_entropy -= p * math.log2(p)
+    # Normalized entropy in [0, 1]: 1 = max diversity (uniform), 0 = fully concentrated
+    priority_entropy_norm = 0.0
+    n_scores = len(scores)
+    if n_scores > 1 and priority_entropy > 0:
+        max_h = math.log2(n_scores)
+        if max_h > 0:
+            priority_entropy_norm = priority_entropy / max_h
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -145,6 +153,7 @@ def plan_next_action(
         "priority_skewness": round(priority_skewness, 3),
         "priority_kurtosis": round(priority_kurtosis, 3),
         "priority_entropy": round(priority_entropy, 3),
+        "priority_entropy_norm": round(priority_entropy_norm, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
