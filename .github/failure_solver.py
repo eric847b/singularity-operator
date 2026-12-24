@@ -57,7 +57,7 @@ COMMON_REMEDIATIONS: Dict[str, Dict[str, Any]] = {
     "permission": {
         "description": "Check token scopes and file permissions",
         "safe_actions": ["create_issue"],
-        "example_fix": "Verify GH_FULL_PAT has repo + workflow scopes; avoid writing outside allowed paths.",
+        "example_fix": "Verify the workflow GITHUB_TOKEN permissions cover the attempted write; avoid writing outside allowed paths.",
     },
     "missing_file": {
         "description": "Guard path existence or create placeholder",
@@ -82,7 +82,7 @@ COMMON_REMEDIATIONS: Dict[str, Dict[str, Any]] = {
     "auth": {
         "description": "Token missing, expired, or insufficient scope",
         "safe_actions": ["create_issue"],
-        "example_fix": "Confirm secrets.GH_FULL_PAT is set and has required scopes; fall back to GITHUB_TOKEN gracefully.",
+        "example_fix": "Confirm the workflow passes GITHUB_TOKEN with least-privilege permissions for this repo.",
     },
     "git": {
         "description": "Git state conflict or push rejection",
@@ -124,7 +124,7 @@ class FailureSolver:
         self.repo_name = repo_name
         self.profile = profile if profile is not None else {}
         self.record_error = record_error or (lambda e, c="": None)
-        self.token = os.getenv("GH_FULL_PAT") or os.getenv("GITHUB_TOKEN")
+        self.token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_FULL_PAT")
         self.headers = {}
         if self.token:
             self.headers = {

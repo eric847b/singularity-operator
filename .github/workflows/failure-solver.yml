@@ -26,7 +26,6 @@ jobs:
       - name: Run FailureSolver v3.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_FULL_PAT: ${{ secrets.GH_FULL_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python .github/run_failure_solver.py || true

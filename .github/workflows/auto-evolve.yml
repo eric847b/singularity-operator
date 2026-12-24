@@ -31,7 +31,6 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_FULL_PAT: ${{ secrets.GH_FULL_PAT }}
         run: |
           python - <<'PY'
           import json
@@ -53,7 +52,6 @@ jobs:
       - name: Publish evolution report
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_FULL_PAT: ${{ secrets.GH_FULL_PAT }}
         run: |
           python - <<'PY'
           import os
