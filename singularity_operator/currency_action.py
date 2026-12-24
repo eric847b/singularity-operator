@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.78: Add priority_cv (coefficient of variation = std_dev / mean) for relative ranking dispersion insight on continuous_roi_rank (#43). Version parity.
 v0.5.76: Add priority_gini for ranking inequality insight on continuous_roi_rank (#43). Version parity.
 v0.5.75: Add priority_entropy_norm (0-1) for comparable diversity insight on continuous_roi_rank (#43). Version parity.
 v0.5.74: Surface priority_entropy on continuous_roi_rank results in orchestrator (#43). Version parity.
@@ -136,6 +137,10 @@ def plan_next_action(
         total_sum = sum(sorted_scores)
         if total_sum > 0:
             priority_gini = (2 * cum) / (n * total_sum) - (n + 1) / n
+    # Coefficient of variation (relative dispersion): std_dev / mean (0 = no relative spread)
+    priority_cv = 0.0
+    if mean_score > 0 and priority_std_dev > 0:
+        priority_cv = priority_std_dev / mean_score
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -167,6 +172,7 @@ def plan_next_action(
         "priority_entropy": round(priority_entropy, 3),
         "priority_entropy_norm": round(priority_entropy_norm, 3),
         "priority_gini": round(priority_gini, 3),
+        "priority_cv": round(priority_cv, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
