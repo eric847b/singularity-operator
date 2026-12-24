@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.79: Add priority_mad (median absolute deviation) for robust ranking dispersion insight on continuous_roi_rank (#43). Version parity.
 v0.5.78: Add priority_cv (coefficient of variation = std_dev / mean) for relative ranking dispersion insight on continuous_roi_rank (#43). Version parity.
 v0.5.76: Add priority_gini for ranking inequality insight on continuous_roi_rank (#43). Version parity.
 v0.5.75: Add priority_entropy_norm (0-1) for comparable diversity insight on continuous_roi_rank (#43). Version parity.
@@ -95,6 +96,8 @@ def plan_next_action(
     priority_variance = statistics.pvariance(scores) if len(scores) > 1 else 0.0
     priority_range = (max(scores) - min(scores)) if scores else 0.0
     priority_median = statistics.median(scores) if scores else 0.0
+    # MAD: median absolute deviation for robust dispersion (outlier-resistant)
+    priority_mad = statistics.median([abs(s - priority_median) for s in scores]) if scores else 0.0
     # IQR: Q3 - Q1 for middle-50% spread
     if len(scores) >= 4:
         q1, q3 = statistics.quantiles(scores, n=4)[0], statistics.quantiles(scores, n=4)[2]
@@ -166,6 +169,7 @@ def plan_next_action(
         "priority_variance": round(priority_variance, 3),
         "priority_range": round(priority_range, 3),
         "priority_median": round(priority_median, 3),
+        "priority_mad": round(priority_mad, 3),
         "priority_iqr": round(priority_iqr, 3),
         "priority_skewness": round(priority_skewness, 3),
         "priority_kurtosis": round(priority_kurtosis, 3),
