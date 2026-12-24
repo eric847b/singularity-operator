@@ -1,4 +1,6 @@
-"""SingularityOrchestrator v0.5.72 - add priority_kurtosis for ranking peakedness insight on continuous_roi_rank (#43).
+"""SingularityOrchestrator v0.5.74 - surface priority_entropy on continuous_roi_rank (#43). Version parity.
+v0.5.73 - priority_entropy computed in currency_action.
+v0.5.72 - add priority_kurtosis for ranking peakedness insight on continuous_roi_rank (#43).
 v0.5.60 - surface effective_priority_score on continuous_roi_rank results (#43).
 v0.5.59 - continuous_roi_rank records effective_priority_score (#43).
 v0.5.57 - Wire wealth runway into continuous_roi_rank (#43).
@@ -257,6 +259,7 @@ class SingularityOrchestrator:
                     "priority_iqr": _action.get("priority_iqr"),
                     "priority_skewness": _action.get("priority_skewness"),
                     "priority_kurtosis": _action.get("priority_kurtosis"),
+                    "priority_entropy": _action.get("priority_entropy"),
                     "aga_currency_parity": cur.get("aga_parity"),
                     "api_core_remaining": aga.get("api_core_remaining"),
                     "monthly_refill_days": aga.get("monthly_refill_days"),
@@ -264,7 +267,7 @@ class SingularityOrchestrator:
                     "note": (
                         f"HARD BIAS to currency fleet top experiment '{top_exp}' "
                         f"(score={top_score}, eff_pri={_action.get('effective_priority_score')}, "
-                        f"conc_ratio={_action.get('priority_concentration_ratio')}, kurt={_action.get('priority_kurtosis')}, var={_action.get('priority_variance')}, "
+                        f"conc_ratio={_action.get('priority_concentration_ratio')}, kurt={_action.get('priority_kurtosis')}, entropy={_action.get('priority_entropy')}, var={_action.get('priority_variance')}, "
                         f"runway_weeks={cur.get('runway_weeks')}, weekly_net={cur.get('weekly_net')}). "
                         f"Autonomous surface/signals only. Draft-only; no force-merge. Never simulate income."
                         if prefer_currency
@@ -298,6 +301,7 @@ class SingularityOrchestrator:
                     "priority_iqr": pick.get("priority_iqr"),
                     "priority_skewness": pick.get("priority_skewness"),
                     "priority_kurtosis": pick.get("priority_kurtosis"),
+                    "priority_entropy": pick.get("priority_entropy"),
                     "aga_parity": cur.get("aga_parity"),
                     "stored_key": key,
                     "parent_key": self.last_currency_key,
@@ -368,32 +372,35 @@ class SingularityOrchestrator:
                     "currency": self.last_currency,
                     "currency_action": self.last_currency_action,
                     "free_ai": self.last_free_ai_status,
-                    "proposal_report": self.last_proposal_report,
                 }
-                self.db.add_sequence(
-                    {"summary": summary, "extra": extra},
-                    tags="evolution:report",
-                    modality="text",
-                    derives_from="publish_evolution_report",
-                )
-                results.append({"task": task, "summary": summary[:200]})
+                pub = self.gh.publish_evolution_report(summary, extra=extra)
+                results.append({"task": task, "published": pub})
                 self.metrics["evolution_reports"] += 1
+            else:
+                results.append({"task": task, "result": "skipped_unknown"})
+        self.metrics["cycles"] += 1
+        self.last_summary = self.evolution_summary()
         return results
-
-    def evolution_summary(self) -> str:
-        return (
-            f"SO cycles={self.metrics['cycles']} improvements={self.metrics['improvements']} "
-            f"roi_ranks={self.metrics['roi_ranks']} currency_signals={self.metrics['currency_signals']} "
-            f"currency_actions={self.metrics['currency_actions']} agent_proposals={self.metrics['agent_proposals']}"
-        )
 
     def get_status(self) -> Dict[str, Any]:
         return {
-            "version": "0.5.72",
+            "cycle_count": self.cycle_count,
             "metrics": self.metrics.copy(),
             "last_summary": self.last_summary,
             "last_roi_pick": self.last_roi_pick,
             "last_currency": self.last_currency,
-            "last_currency_action": self.last_currency_action,
+            "currency_action": self.last_currency_action,
             "free_ai": self.last_free_ai_status,
         }
+
+    def evolution_summary(self) -> str:
+        m = self.metrics
+        cur = self.last_currency or {}
+        act = self.last_currency_action or {}
+        return (
+            f"SO cycles={m.get('cycles')} improvements={m.get('improvements')} "
+            f"roi_ranks={m.get('roi_ranks')} currency_signals={m.get('currency_signals')} "
+            f"currency_actions={m.get('currency_actions')} "
+            f"top_exp={cur.get('top_experiment') or act.get('experiment_id')} "
+            f"eff_pri={act.get('effective_priority_score')} entropy={act.get('priority_entropy')}"
+        )
