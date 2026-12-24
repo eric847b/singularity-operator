@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.76 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.77 - Ultimate self-improving AI system.
 
+v0.5.77: Continuous upgrade cycle 2026-12-24 executed (#55). Version parity. Free-AI primary operational.
 v0.5.76: Add priority_gini for ranking inequality insight on continuous_roi_rank (#43). Version parity.
 v0.5.75: Add priority_entropy_norm (0-1) for comparable diversity insight on continuous_roi_rank (#43). Version parity.
 v0.5.74: Surface priority_entropy on continuous_roi_rank results in orchestrator (#43). Version parity.
@@ -54,7 +55,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.76"
+__version__ = "0.5.77"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
