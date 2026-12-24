@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.73
+# Singularity Operator v0.5.75
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator.
 
@@ -37,6 +37,10 @@ Seamless failover — work never pauses on rate limits or missing keys.
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.75 adds `priority_entropy_norm` (0-1) for comparable diversity insight on continuous_roi_rank (#43). Full version parity.
+
+v0.5.74 surfaces `priority_entropy` on continuous_roi_rank results in orchestrator (#43). Version parity.
+
 v0.5.73 adds `priority_entropy` for ranking diversity / information-content insight on continuous_roi_rank results.
 
 v0.5.72 adds `priority_kurtosis` for ranking peakedness insight on continuous_roi_rank results.
@@ -71,13 +75,21 @@ v0.5.59 applies `runway_bias_factor` to `effective_priority_score` and restored 
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.73 lands, publish the matching tag:
+After v0.5.75 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.73
-git push origin v0.5.73
+git tag v0.5.75
+git push origin v0.5.75
 ```
+
+## What's New in v0.5.75
+- Add `priority_entropy_norm` (0-1) for comparable diversity insight on continuous_roi_rank (#43)
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md
+
+## What's New in v0.5.74
+- Surface `priority_entropy` on continuous_roi_rank results in orchestrator (#43)
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md
 
 ## What's New in v0.5.73
 - Add `priority_entropy` for ranking diversity / information-content insight on continuous_roi_rank results
@@ -139,4 +151,4 @@ git push origin v0.5.73
 - Cleared leftover 0.5.22 identity strings in orchestrator get_status / footer
 - Version parity across VERSION, pyproject, __init__, README
 
-*Status: v0.5.73 continuous upgrade; full metrics surface on continuous_roi_rank including entropy; tag + release next.*
+*Status: v0.5.75 continuous upgrade; full metrics surface on continuous_roi_rank including entropy_norm; tag + release next.*
