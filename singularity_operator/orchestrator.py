@@ -1,4 +1,4 @@
-"""SingularityOrchestrator v0.5.74 - surface priority_entropy on continuous_roi_rank (#43). Version parity.
+"""SingularityOrchestrator v0.5.75 - surface priority_entropy_norm on continuous_roi_rank (#43). Version parity.
 v0.5.73 - priority_entropy computed in currency_action.
 v0.5.72 - add priority_kurtosis for ranking peakedness insight on continuous_roi_rank (#43).
 v0.5.60 - surface effective_priority_score on continuous_roi_rank results (#43).
@@ -260,6 +260,7 @@ class SingularityOrchestrator:
                     "priority_skewness": _action.get("priority_skewness"),
                     "priority_kurtosis": _action.get("priority_kurtosis"),
                     "priority_entropy": _action.get("priority_entropy"),
+                    "priority_entropy_norm": _action.get("priority_entropy_norm"),
                     "aga_currency_parity": cur.get("aga_parity"),
                     "api_core_remaining": aga.get("api_core_remaining"),
                     "monthly_refill_days": aga.get("monthly_refill_days"),
@@ -267,7 +268,7 @@ class SingularityOrchestrator:
                     "note": (
                         f"HARD BIAS to currency fleet top experiment '{top_exp}' "
                         f"(score={top_score}, eff_pri={_action.get('effective_priority_score')}, "
-                        f"conc_ratio={_action.get('priority_concentration_ratio')}, kurt={_action.get('priority_kurtosis')}, entropy={_action.get('priority_entropy')}, var={_action.get('priority_variance')}, "
+                        f"conc_ratio={_action.get('priority_concentration_ratio')}, kurt={_action.get('priority_kurtosis')}, entropy={_action.get('priority_entropy')}, entropy_norm={_action.get('priority_entropy_norm')}, var={_action.get('priority_variance')}, "
                         f"runway_weeks={cur.get('runway_weeks')}, weekly_net={cur.get('weekly_net')}). "
                         f"Autonomous surface/signals only. Draft-only; no force-merge. Never simulate income."
                         if prefer_currency
@@ -302,6 +303,7 @@ class SingularityOrchestrator:
                     "priority_skewness": pick.get("priority_skewness"),
                     "priority_kurtosis": pick.get("priority_kurtosis"),
                     "priority_entropy": pick.get("priority_entropy"),
+                    "priority_entropy_norm": pick.get("priority_entropy_norm"),
                     "aga_parity": cur.get("aga_parity"),
                     "stored_key": key,
                     "parent_key": self.last_currency_key,
@@ -402,5 +404,5 @@ class SingularityOrchestrator:
             f"roi_ranks={m.get('roi_ranks')} currency_signals={m.get('currency_signals')} "
             f"currency_actions={m.get('currency_actions')} "
             f"top_exp={cur.get('top_experiment') or act.get('experiment_id')} "
-            f"eff_pri={act.get('effective_priority_score')} entropy={act.get('priority_entropy')}"
+            f"eff_pri={act.get('effective_priority_score')} entropy={act.get('priority_entropy')} entropy_norm={act.get('priority_entropy_norm')}"
         )
