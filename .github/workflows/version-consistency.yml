@@ -26,13 +26,22 @@ jobs:
           v=sys.argv[1]
           assert re.fullmatch(r'\d+\.\d+\.\d+',v),v
           p=Path('pyproject.toml').read_text()
-          assert re.search(r'^version\s*=\s*"'+re.escape(v)+r'"\s*$',p,re.M),v
+          assert re.search(r'^version\s*=\s*"'+re.escape(v)+r'"\s*$',p,re.M), (
+              f'pyproject.toml version mismatch for {v}'
+          )
           r=Path('README.md').read_text()
-          assert re.search(r'v'+re.escape(v)+r'\b',r),v
+          # Must match Release workflow verify-version H1 pattern exactly
+          h1 = re.search(r'^# Singularity Operator v([^\s]+)', r, re.M)
+          assert h1 and h1.group(1) == v, (
+              f"README.md H1 version mismatch: expected v{v}, got "
+              f"{('v'+h1.group(1)) if h1 else 'missing H1'}"
+          )
           i=Path('singularity_operator/__init__.py').read_text()
-          assert re.search(r'^__version__\s*=\s*"'+re.escape(v)+r'"\s*$',i,re.M),v
+          assert re.search(r'^__version__\s*=\s*"'+re.escape(v)+r'"\s*$',i,re.M), (
+              f'__init__.py __version__ mismatch for {v}'
+          )
           l=Path('singularity_operator.py').read_text()
           assert 'from singularity_operator import (' in l and '__version__' in l,l
           assert 'v{__version__}' in l,l
-          print(f'Version metadata/runtime consistent: {v}')
+          print(f'Version metadata/runtime consistent (incl. README H1): {v}')
           PY
