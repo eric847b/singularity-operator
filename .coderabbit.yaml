@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit tuning for singularity-operator (2026-12-24),
+# mirroring the AI-Collaboration-Hub tuning (PR #1137). Goal: keep
+# real reviews, drop style noise. Harmless if CodeRabbit is not
+# installed here.
+language: "en-US"
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  # Do not post a comment explaining every skipped review.
+  review_status: false
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!**/package-lock.json"
+    - "!**/*.lock"
+    - "!**/bun.lockb"
+  tools:
+    # Markdown/prose style is handled (and deliberately not gated) elsewhere.
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
+chat:
+  auto_reply: true

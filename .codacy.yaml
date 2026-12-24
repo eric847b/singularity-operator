@@ -1,0 +1,45 @@
+---
+# Codacy tuning for singularity-operator (2026-12-24).
+# Rollout of the AI-Collaboration-Hub tuning (PR #1137, verified
+# 2026-12-22: 5,833 -> 2,322 open issues, markdownlint 3,216 -> 0);
+# repo 5 of 7 after self-evolve-dash (PR #78), nexus-infinity-hub
+# (PR #53), ai-chat-websites (PR #75), and autonomous-github-agent
+# (PR #834).
+#
+# State before this file (Codacy API, 2026-12-24): 139 open issues,
+# analysis current on main 2693a4ee (analysed 2026-12-24). All 139
+# fetched and classified: 58 (42%) are in tests/, and every one of
+# them is the same pattern -- Opengrep assert-used, where assert is
+# the test idiom. There are currently no markdownlint findings;
+# the *.md exclusion below is the AICH rollout standard, applied
+# preventively so prose style never becomes gated noise here.
+#
+# No pre-existing Codacy UI ignore rules exist for this repo
+# (verified via the ignored-files API, 2026-12-24: empty list,
+# hasCodacyConfigurationFile false), so there is nothing to
+# replicate here. If UI ignore rules are added later, they must be
+# copied into exclude_paths -- a config file overrides UI rules.
+#
+# Deliberately NOT excluded: everything outside tests/, for every
+# engine. The remaining 81 findings are production signals that
+# stay fully visible -- Pylint broad-except (W0718 x20) and
+# no-member (E1101), Prospector pyflakes/pyright, Bandit
+# B311/B110/B112, Trivy medium vulnerabilities in
+# requirements.txt, Opengrep SQL/openai/workflow-security rules
+# (incl. third-party-action-not-pinned in release.yml), and the
+# .github/** operator scripts. Opengrep is scoped away from test
+# files only.
+engines:
+  # Markdown style only; no security or correctness value.
+  # Same as AICH.
+  markdownlint:
+    exclude_paths:
+      - "*.md"
+      - "**/*.md"
+  # assert-used x58, all in tests/, where assert is the test
+  # idiom. Opengrep still runs on singularity_operator/**,
+  # .github/** including workflows, and everything else outside
+  # tests/, where its security rules must stay visible.
+  opengrep:
+    exclude_paths:
+      - "tests/**"
