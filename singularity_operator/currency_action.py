@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.76: Add priority_gini for ranking inequality insight on continuous_roi_rank (#43). Version parity.
 v0.5.75: Add priority_entropy_norm (0-1) for comparable diversity insight on continuous_roi_rank (#43). Version parity.
 v0.5.74: Surface priority_entropy on continuous_roi_rank results in orchestrator (#43). Version parity.
 v0.5.73: Add priority_entropy for ranking diversity insight on continuous_roi_rank (#43). Version parity.
@@ -7,8 +8,8 @@ v0.5.72: Add priority_kurtosis for ranking peakedness insight on continuous_roi_
 v0.5.71: Surface full concentration suite (range/median/iqr/skewness + prior) on continuous_roi_rank results in orchestrator (#43). Version parity.
 v0.5.70: Add priority_skewness for ranking asymmetry insight on continuous_roi_rank results (#43). Version parity.
 v0.5.69: Add priority_iqr (interquartile range) for ranking middle-50% spread insight (#43). Version parity.
-v0.5.68: Add priority_median for ranking central tendency insight (#43). Version parity.
-v0.5.67: Add priority_range (max-min) for ranking spread insight (#43). Version parity.
+v0.5.68: Add priority_median for ranking central tendency insight on continuous_roi_rank results (#43). Version parity.
+v0.5.67: Add priority_range (max-min) for ranking spread insight on continuous_roi_rank results (#43). Version parity.
 v0.5.66: Metrics already computed; orchestrator now surfaces them on continuous_roi_rank (#43).
 v0.5.65: Add priority_variance for ranking dispersion insight into concentration (#43). Version parity.
 v0.5.64: Add priority_std_dev for distribution spread insight into ranking concentration (#43). Version parity.
@@ -124,6 +125,17 @@ def plan_next_action(
         max_h = math.log2(n_scores)
         if max_h > 0:
             priority_entropy_norm = priority_entropy / max_h
+    # Gini coefficient for inequality of priority scores (0 = perfect equality, 1 = max inequality)
+    priority_gini = 0.0
+    if scores and n_scores > 1:
+        sorted_scores = sorted(scores)
+        n = n_scores
+        cum = 0.0
+        for i, s in enumerate(sorted_scores, 1):
+            cum += i * s
+        total_sum = sum(sorted_scores)
+        if total_sum > 0:
+            priority_gini = (2 * cum) / (n * total_sum) - (n + 1) / n
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -154,6 +166,7 @@ def plan_next_action(
         "priority_kurtosis": round(priority_kurtosis, 3),
         "priority_entropy": round(priority_entropy, 3),
         "priority_entropy_norm": round(priority_entropy_norm, 3),
+        "priority_gini": round(priority_gini, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
