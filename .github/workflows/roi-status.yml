@@ -33,7 +33,6 @@ jobs:
       - name: Update ROI / Evolution status
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_FULL_PAT: ${{ secrets.GH_FULL_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python .github/roi_status.py

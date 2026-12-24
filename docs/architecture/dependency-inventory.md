@@ -6,7 +6,7 @@
 |------------|------|-------|
 | Python stdlib | sqlite3, json, ast, datetime, math, re, collections, typing | Core EverythingDB + SelfImprover |
 | Free AI rotator | `free_ai_client`, `groq_wrapper` / `call_ai` | Ollama → Pollinations → Groq/OpenRouter/Together free |
-| Network (optional) | GitHub API via GitHubSeamless | Requires `GITHUB_TOKEN` / `GH_FULL_PAT` for live signals |
+| Network (optional) | GitHub API via GitHubSeamless | Requires `GITHUB_TOKEN` for live signals |
 
 `requirements.txt` / `pyproject.toml` stay minimal; prefer zero paid APIs.
 

@@ -52,7 +52,7 @@ COMPLETED_SEED_TITLES = frozenset({
 
 
 def _headers() -> dict:
-    token = os.getenv("GH_FULL_PAT") or os.getenv("GITHUB_TOKEN")
+    token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_FULL_PAT")
     if not token:
         return {}
     return {"Authorization": f"token {token}", "Accept": "application/vnd.github+json"}
