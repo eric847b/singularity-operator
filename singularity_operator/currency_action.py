@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.74: Surface priority_entropy on continuous_roi_rank results in orchestrator (#43). Version parity.
 v0.5.73: Add priority_entropy for ranking diversity insight on continuous_roi_rank (#43). Version parity.
 v0.5.72: Add priority_kurtosis for ranking peakedness insight on continuous_roi_rank (#43). Version parity.
 v0.5.71: Surface full concentration suite (range/median/iqr/skewness + prior) on continuous_roi_rank results in orchestrator (#43). Version parity.
