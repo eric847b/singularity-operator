@@ -25,7 +25,11 @@ from .userscript_gen import UserscriptGenerator
 from .free_ai_client import get_free_ai
 from .agent_proposals import AgentProposalWorkflow
 from .currency_action import plan_next_action, action_summary_line
+
 from .currency_signal_schema import normalize_currency_signal, extract_from_aga_profile
+
+# Fleet reference for quality gate invariant
+_FLEET_REPO = "eric847b/AI-Collaboration-Hub"
 
 
 def _utc_now() -> str:
