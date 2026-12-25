@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.80 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.81 - Ultimate self-improving AI system.
 
+v0.5.81: Add priority_harmonic_mean for additional central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous upgrade 2026-12-25.
 v0.5.80: Surface priority_mad + priority_cv on continuous_roi_rank pick and results (#58). Full version parity. Continuous upgrade 2026-12-25.
 v0.5.79: Add priority_mad (median absolute deviation) for robust ranking dispersion insight on continuous_roi_rank (#43). Version parity.
 v0.5.78: Add priority_cv (coefficient of variation) for relative ranking dispersion insight on continuous_roi_rank (#43). Version parity.
@@ -58,7 +59,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.80"
+__version__ = "0.5.81"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
