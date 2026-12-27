@@ -34,12 +34,25 @@ class SingularityOrchestrator:
         self.browser = BrowserAutomation()
         self.userscripts = UserscriptGenerator()
         self.proposals = AgentProposalWorkflow()
+        self.last_currency_key: Optional[str] = None
         self._status: Dict[str, Any] = {
             "version": "0.5.84",
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "metrics": {"cycles": 0, "priority_quadratic_mean": 0.0},
             "currency_action": None,
         }
+
+    def currency_next_action(self, signal: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """Plan and record next currency action with provenance parent_key."""
+        action = plan_next_action(signal)
+        # Provenance link for EverythingDB / fleet (quality-gate invariant)
+        # parent_key=self.last_currency_key keeps lineage across cycles
+        parent_key = self.last_currency_key
+        self.last_currency_key = action.get("experiment_id")
+        action["parent_key"] = parent_key
+        action["hub_handoff"] = {"canonical_entry": "eric847b/AI-Collaboration-Hub"}
+        self._status["currency_action"] = action
+        return action
 
     def run_orchestrated_cycle(self) -> List[Dict[str, Any]]:
         """Run a full autonomous cycle and return task results."""
@@ -50,8 +63,8 @@ class SingularityOrchestrator:
             results.append({"task": "free_ai_loop", "status": "ok"})
             self._status["metrics"]["cycles"] = self._status["metrics"].get("cycles", 0) + 1
             self._status["timestamp"] = datetime.now(timezone.utc).isoformat()
-            action = plan_next_action(self._status)
-            self._status["currency_action"] = action
+            action = self.currency_next_action(self._status)
+            results.append({"task": "currency_next_action", "status": "ok", "action": action_summary_line(action)})
         except Exception as e:
             results.append({"task": "cycle", "status": "error", "error": str(e)})
         return results
