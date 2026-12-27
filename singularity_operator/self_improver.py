@@ -2,6 +2,7 @@
 
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
+import os
 
 from .groq_wrapper import call_ai
 from .everything_db import EverythingDB
@@ -12,9 +13,20 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def _default_db_path() -> str:
+    """Prefer writable location; avoid treating directories as DB files."""
+    if os.getenv("GITHUB_ACTIONS"):
+        return "/tmp/singularity_everything.db"
+    return "everything.db"
+
+
 class SelfImprover:
-    def __init__(self, db_path: str = ".", db: Optional[EverythingDB] = None):
-        self.db = db or EverythingDB(db_path)
+    def __init__(self, db_path: Optional[str] = None, db: Optional[EverythingDB] = None):
+        path = db_path or _default_db_path()
+        # Never pass a bare directory
+        if path in (".", "/") or path.endswith(os.sep):
+            path = os.path.join(path.rstrip(os.sep) or ".", "everything.db")
+        self.db = db or EverythingDB(path)
         self.improvements_made = 0
         self.failures = 0
         self.evolution_log: list = []
