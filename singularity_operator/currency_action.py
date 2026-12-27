@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.83: Add priority_quadratic_mean (RMS) for additional central-tendency insight on continuous_roi_rank (#58). Version parity.
 v0.5.82: Add priority_geometric_mean for multiplicative central-tendency insight on continuous_roi_rank (#58). Version parity.
 v0.5.81: Add priority_harmonic_mean for additional central-tendency insight on continuous_roi_rank (#58). Version parity.
 v0.5.80: Surface priority_mad + priority_cv on continuous_roi_rank via orchestrator (#58). Version parity.
@@ -156,6 +157,10 @@ def plan_next_action(
     priority_geometric_mean = 0.0
     if positive_scores:
         priority_geometric_mean = math.exp(sum(math.log(s) for s in positive_scores) / len(positive_scores))
+    # Quadratic mean (RMS) for additional central-tendency insight (emphasizes larger values)
+    priority_quadratic_mean = 0.0
+    if scores:
+        priority_quadratic_mean = math.sqrt(sum(s * s for s in scores) / len(scores))
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -191,6 +196,7 @@ def plan_next_action(
         "priority_cv": round(priority_cv, 3),
         "priority_harmonic_mean": round(priority_harmonic_mean, 3),
         "priority_geometric_mean": round(priority_geometric_mean, 3),
+        "priority_quadratic_mean": round(priority_quadratic_mean, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
