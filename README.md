@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.82
+# Singularity Operator v0.5.83
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator.
 
@@ -37,6 +37,8 @@ Seamless failover — work never pauses on rate limits or missing keys.
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.83 adds `priority_quadratic_mean` (RMS) for additional central-tendency insight on continuous_roi_rank (#58). Full version parity.
+
 v0.5.82 adds `priority_geometric_mean` for multiplicative central-tendency insight on continuous_roi_rank (#58). Full version parity.
 
 v0.5.81 adds `priority_harmonic_mean` for additional central-tendency insight on continuous_roi_rank (#58). Full version parity.
@@ -47,20 +49,20 @@ v0.5.80 surfaces `priority_mad` + `priority_cv` on continuous_roi_rank pick/resu
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.82 lands, publish the matching tag:
+After v0.5.83 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.82
-git push origin v0.5.82
+git tag v0.5.83
+git push origin v0.5.83
 ```
+
+## What's New in v0.5.83
+- Add `priority_quadratic_mean` (RMS) for additional central-tendency insight on continuous_roi_rank (#58)
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, currency_action, orchestrator
 
 ## What's New in v0.5.82
 - Add `priority_geometric_mean` for multiplicative central-tendency insight on continuous_roi_rank (#58)
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, currency_action, orchestrator
 
-## What's New in v0.5.81
-- Add `priority_harmonic_mean` for additional central-tendency insight on continuous_roi_rank (#58)
-- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, currency_action, orchestrator
-
-*Status: v0.5.82 continuous upgrade (#58); priority_geometric_mean added and surfaced on continuous_roi_rank; tag + release next.*
+*Status: v0.5.83 continuous upgrade (#58); priority_quadratic_mean added and surfaced on continuous_roi_rank; tag + release next.*
