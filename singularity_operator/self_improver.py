@@ -2,6 +2,7 @@
 
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
+import os
 
 from .groq_wrapper import call_ai
 from .everything_db import EverythingDB
@@ -13,7 +14,16 @@ def _utc_now() -> str:
 
 
 class SelfImprover:
-    def __init__(self, db_path: str = ".", db: Optional[EverythingDB] = None):
+    def __init__(self, db_path: str = "everything.db", db: Optional[EverythingDB] = None):
+        # Ensure writable path for CI / restricted environments
+        if db is None:
+            try:
+                # Test writeability
+                test_dir = os.path.dirname(os.path.abspath(db_path)) or "."
+                if not os.access(test_dir, os.W_OK):
+                    db_path = os.path.join(os.getenv("RUNNER_TEMP", "/tmp"), "everything.db")
+            except Exception:
+                db_path = os.path.join(os.getenv("RUNNER_TEMP", "/tmp"), "everything.db")
         self.db = db or EverythingDB(db_path)
         self.improvements_made = 0
         self.failures = 0
