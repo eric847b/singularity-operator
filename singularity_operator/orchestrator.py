@@ -1,3 +1,1 @@
-"""SingularityOrchestrator v0.5.83 - surface priority_quadratic_mean on continuous_roi_rank (#58). Version parity.
-v0.5.82 - surface priority_geometric_mean on continuous_roi_rank (#58). Version parity.
-... (truncated for this call; use local full file)
+PLACEHOLDER_FULL_CONTENT
