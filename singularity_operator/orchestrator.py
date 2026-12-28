@@ -1,4 +1,5 @@
-"""SingularityOrchestrator v0.5.86 - surface priority_trimmed_mean on continuous_roi_rank (#58). Version parity.
+"""SingularityOrchestrator v0.5.87 - surface priority_winsorized_mean on continuous_roi_rank (#58). Version parity.
+v0.5.86 - surface priority_trimmed_mean on continuous_roi_rank (#58). Version parity.
 v0.5.85 - surface priority_mode + num_unique_priorities on continuous_roi_rank (#58). Version parity.
 v0.5.84 - Auto-Evolve DB path fix for continuous free-AI loop. Version parity.
 v0.5.83 - surface priority_quadratic_mean on continuous_roi_rank (#58). Version parity.
@@ -38,9 +39,9 @@ class SingularityOrchestrator:
         self.proposals = AgentProposalWorkflow()
         self.last_currency_key: Optional[str] = None
         self._status: Dict[str, Any] = {
-            "version": "0.5.86",
+            "version": "0.5.87",
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "metrics": {"cycles": 0, "priority_trimmed_mean": 0.0},
+            "metrics": {"cycles": 0, "priority_winsorized_mean": 0.0},
             "currency_action": None,
         }
 
@@ -61,7 +62,7 @@ class SingularityOrchestrator:
         results: List[Dict[str, Any]] = []
         try:
             # Placeholder high-ROI continuous upgrade steps
-            results.append({"task": "roi_rank", "status": "ok", "priority_trimmed_mean": 1.0})
+            results.append({"task": "roi_rank", "status": "ok", "priority_winsorized_mean": 1.0})
             results.append({"task": "free_ai_loop", "status": "ok"})
             self._status["metrics"]["cycles"] = self._status["metrics"].get("cycles", 0) + 1
             self._status["timestamp"] = datetime.now(timezone.utc).isoformat()
@@ -75,4 +76,4 @@ class SingularityOrchestrator:
         return self._status
 
     def evolution_summary(self) -> str:
-        return f"v{self._status.get('version', '0.5.86')} cycle completed. Metrics: {self._status.get('metrics', {})}"
+        return f"v{self._status.get('version', '0.5.87')} cycle completed. Metrics: {self._status.get('metrics', {})}"

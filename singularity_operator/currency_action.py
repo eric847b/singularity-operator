@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.87: Add priority_winsorized_mean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-28.
 v0.5.86: Add priority_trimmed_mean for robust central-tendency insight on continuous_roi_rank (#58). Version parity.
 v0.5.85: Add priority_mode + num_unique_priorities for ranking concentration insight on continuous_roi_rank (#58). Version parity.
 v0.5.83: Add priority_quadratic_mean (RMS) for additional central-tendency insight on continuous_roi_rank (#58). Version parity.
@@ -179,6 +180,16 @@ def plan_next_action(
         priority_trimmed_mean = sum(trimmed) / len(trimmed) if trimmed else 0.0
     elif scores:
         priority_trimmed_mean = mean_score
+    # Winsorized mean: mean after replacing extremes with adjacent values for robust central tendency
+    priority_winsorized_mean = 0.0
+    if len(scores) > 2:
+        sorted_s = sorted(scores)
+        winsorized = sorted_s[:]
+        winsorized[0] = sorted_s[1]
+        winsorized[-1] = sorted_s[-2]
+        priority_winsorized_mean = sum(winsorized) / len(winsorized)
+    elif scores:
+        priority_winsorized_mean = mean_score
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -218,6 +229,7 @@ def plan_next_action(
         "priority_mode": round(priority_mode, 3),
         "num_unique_priorities": num_unique_priorities,
         "priority_trimmed_mean": round(priority_trimmed_mean, 3),
+        "priority_winsorized_mean": round(priority_winsorized_mean, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,

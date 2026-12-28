@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.86 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.87 - Ultimate self-improving AI system.
 
+v0.5.87: Add priority_winsorized_mean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-28.
 v0.5.86: Add priority_trimmed_mean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-28.
 v0.5.85: Add priority_mode + num_unique_priorities for ranking concentration insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-28.
 v0.5.84: Fix SelfImprover default db_path (was '.' causing sqlite OperationalError in Auto-Evolve). Continuous free-AI loop restored. Full version parity. 2026-12-27.
@@ -39,7 +40,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.86"
+__version__ = "0.5.87"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
