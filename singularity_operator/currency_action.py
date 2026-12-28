@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.85: Add priority_mode + num_unique_priorities for ranking concentration insight on continuous_roi_rank (#58). Version parity.
 v0.5.83: Add priority_quadratic_mean (RMS) for additional central-tendency insight on continuous_roi_rank (#58). Version parity.
 v0.5.82: Add priority_geometric_mean for multiplicative central-tendency insight on continuous_roi_rank (#58). Version parity.
 v0.5.81: Add priority_harmonic_mean for additional central-tendency insight on continuous_roi_rank (#58). Version parity.
@@ -161,6 +162,15 @@ def plan_next_action(
     priority_quadratic_mean = 0.0
     if scores:
         priority_quadratic_mean = math.sqrt(sum(s * s for s in scores) / len(scores))
+    # Mode (most frequent) + unique count for concentration / diversity insight
+    priority_mode = 0.0
+    num_unique_priorities = 0
+    if scores:
+        try:
+            priority_mode = float(statistics.mode(scores))
+        except statistics.StatisticsError:
+            priority_mode = float(scores[0]) if scores else 0.0
+        num_unique_priorities = len(set(scores))
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -197,6 +207,8 @@ def plan_next_action(
         "priority_harmonic_mean": round(priority_harmonic_mean, 3),
         "priority_geometric_mean": round(priority_geometric_mean, 3),
         "priority_quadratic_mean": round(priority_quadratic_mean, 3),
+        "priority_mode": round(priority_mode, 3),
+        "num_unique_priorities": num_unique_priorities,
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
