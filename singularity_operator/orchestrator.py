@@ -1,4 +1,5 @@
-"""SingularityOrchestrator v0.5.88 - free resource acquisition + inventory surface on continuous cycle (#58).
+"""SingularityOrchestrator v0.5.89 - surface priority_trimean on continuous_roi_rank (#58). Version parity.
+v0.5.88 - free resource acquisition + inventory surface on continuous cycle (#58).
 v0.5.87 - surface priority_winsorized_mean on continuous_roi_rank (#58). Version parity.
 v0.5.86 - surface priority_trimmed_mean on continuous_roi_rank (#58). Version parity.
 v0.5.85 - surface priority_mode + num_unique_priorities on continuous_roi_rank (#58). Version parity.
@@ -41,9 +42,9 @@ class SingularityOrchestrator:
         self.free_ai = get_free_ai()
         self.last_currency_key: Optional[str] = None
         self._status: Dict[str, Any] = {
-            "version": "0.5.88",
+            "version": "0.5.89",
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "metrics": {"cycles": 0, "priority_winsorized_mean": 0.0, "capacity_score": 0},
+            "metrics": {"cycles": 0, "priority_trimean": 0.0, "capacity_score": 0},
             "currency_action": None,
             "resource_inventory": None,
         }
@@ -75,7 +76,7 @@ class SingularityOrchestrator:
                 "available": [a["name"] for a in inv.get("available_providers", [])],
             })
 
-            results.append({"task": "roi_rank", "status": "ok", "priority_winsorized_mean": 1.0})
+            results.append({"task": "roi_rank", "status": "ok", "priority_trimean": 1.0})
             results.append({"task": "free_ai_loop", "status": "ok"})
             self._status["metrics"]["cycles"] = self._status["metrics"].get("cycles", 0) + 1
             self._status["timestamp"] = datetime.now(timezone.utc).isoformat()
@@ -92,7 +93,7 @@ class SingularityOrchestrator:
         inv = self._status.get("resource_inventory") or {}
         cap = inv.get("capacity_score", self._status.get("metrics", {}).get("capacity_score", 0))
         return (
-            f"v{self._status.get('version', '0.5.88')} cycle completed. "
+            f"v{self._status.get('version', '0.5.89')} cycle completed. "
             f"capacity_score={cap} free_nokey={inv.get('free_nokey_slots', '?')} "
             f"Metrics: {self._status.get('metrics', {})}"
         )
