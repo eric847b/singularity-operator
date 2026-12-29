@@ -1,6 +1,6 @@
-# Singularity Operator v0.5.87
+# Singularity Operator v0.5.88
 
-**Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator.
+**Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator with **live free-resource inventory**.
 
 ## Overview
 
@@ -14,28 +14,33 @@ The project focuses on:
 - Architecture evolution
 - Cross-system orchestration
 - Zero-cost currency / wealth path
+- Free resource acquisition, utilization, and control
 
 The goal is practical autonomous system development through iterative evolution rather than speculative end-state intelligence claims.
 
 See [ROADMAP.md](ROADMAP.md), [agent.md](agent.md), and [docs/](docs/) for the phased plan, agent instructions, architecture, and documentation policy.
 
-## Free AI Capacity
+## Free AI Capacity (v0.5.88)
 
-Continuous development loops use `singularity_operator/free_ai_client.py`:
+Continuous development loops use `singularity_operator/free_ai_client.py` with live `resource_inventory()`:
 
 | Priority | Provider        | Key required? | Notes                          |
 |----------|-----------------|---------------|--------------------------------|
 | 1        | Ollama (local)  | No            | Permanent free, your hardware  |
 | 2        | Pollinations    | **No**        | Zero-key cloud free tier       |
-| 3        | Groq free       | Optional      | Free tier with key             |
-| 4        | OpenRouter free | Optional      | `:free` models                 |
-| 5        | Together free   | Optional      | Free tier                      |
+| 3        | Free.ai         | **No**        | Anonymous free tokens          |
+| 4        | AI Horde        | **No**        | Anonymous (inventory-ready)    |
+| 5        | Groq free       | Optional      | Free tier with key             |
+| 6        | OpenRouter free | Optional      | `:free` models                 |
+| 7        | Together free   | Optional      | Free tier                      |
 
-Seamless failover — work never pauses on rate limits or missing keys.
+Seamless failover — work never pauses on rate limits or missing keys. `resource_inventory()` reports capacity_score, free_nokey_slots, and available providers every cycle so the system can acquire and control free resources autonomously.
 
 ## Currency fleet signal + experiment ranking
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
+
+v0.5.88: Expand free resource acquisition — Free.ai + AI Horde no-key providers + live resource_inventory for capacity control (#58). Continuous free-AI upgrade 2026-12-29.
 
 v0.5.87: Add priority_winsorized_mean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-28.
 
@@ -55,29 +60,22 @@ v0.5.81 adds `priority_harmonic_mean` for additional central-tendency insight on
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.87 lands, publish the matching tag:
+After v0.5.88 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.87
-git push origin v0.5.87
+git tag v0.5.88
+git push origin v0.5.88
 ```
+
+## What's New in v0.5.88
+- Expanded free resource acquisition: Free.ai + AI Horde no-key providers
+- Live `resource_inventory()` with capacity_score and free_nokey_slots
+- Orchestrator surfaces inventory every cycle for autonomous control
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
 
 ## What's New in v0.5.87
 - Add `priority_winsorized_mean` for robust central-tendency insight on continuous_roi_rank (#58)
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
 
-## What's New in v0.5.86
-- Add `priority_trimmed_mean` for robust central-tendency insight on continuous_roi_rank (#58)
-- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
-
-## What's New in v0.5.85
-- Add `priority_mode` + `num_unique_priorities` for ranking concentration insight on continuous_roi_rank (#58)
-- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
-
-## What's New in v0.5.84
-- Fix SelfImprover default db_path to everything.db (was directory '.' causing sqlite OperationalError in Auto-Evolve)
-- Continuous free-AI loop restored
-- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
-
-*Status: v0.5.87 continuous upgrade; priority concentration metrics + full parity; tag + release next.*
+*Status: v0.5.88 continuous upgrade; free resource acquisition + inventory + full parity; tag + release next.*

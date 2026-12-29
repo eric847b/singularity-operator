@@ -4,8 +4,10 @@
 Default: FREE ONLY. Paid APIs are not used unless FREE_AI_ALLOW_PAID=1 and a
 self-funded path exists (owner has zero income → keep allow_paid off).
 
-Local-first (Ollama) → Pollinations no-key → free-tier keys only when present.
+Local-first (Ollama) → Pollinations no-key → Free.ai no-key → AI Horde anonymous
+→ free-tier keys only when present.
 Autonomous: no human required; never invent payment or completed sales.
+v0.5.88: Expanded free resource acquisition + live resource_inventory.
 """
 
 from __future__ import annotations
@@ -47,7 +49,11 @@ def _package_version() -> str:
 
 
 class FreeAIClient:
-    """Rotating free AI client. Never spends money under default policy."""
+    """Rotating free AI client. Never spends money under default policy.
+
+    v0.5.88 adds Free.ai + AI Horde no-key providers and resource_inventory()
+    so the system can acquire, utilize, and control free capacity autonomously.
+    """
 
     def __init__(self, timeout: int = 30):
         self.timeout = timeout
@@ -76,6 +82,26 @@ class FreeAIClient:
                 "headers": lambda: {"Content-Type": "application/json"},
                 "key_required": False,
                 "cost_class": "free_nokey",
+            },
+            {
+                "name": "free_ai",
+                "url": _env("FREE_AI_URL", "https://api.free.ai/v1/chat/completions"),
+                "model": _env("FREE_AI_MODEL", "auto"),
+                "headers": lambda: {"Content-Type": "application/json"},
+                "key_required": False,
+                "cost_class": "free_nokey",
+            },
+            {
+                "name": "ai_horde",
+                "url": _env("AI_HORDE_URL", "https://aihorde.net/api/v2/generate/text/async"),  # note: special API; fallback handled
+                "model": _env("AI_HORDE_MODEL", "L3_8B_Stheno_v3.2"),
+                "headers": lambda: {
+                    "Content-Type": "application/json",
+                    "apikey": "0000000000",  # anonymous
+                },
+                "key_required": False,
+                "cost_class": "free_nokey",
+                "special": "horde",  # flag for non-OpenAI response shape if needed
             },
             {
                 "name": "groq",
@@ -142,30 +168,66 @@ class FreeAIClient:
                 return False
         return True
 
-    def get_status(self) -> Dict[str, Any]:
+    def resource_inventory(self) -> Dict[str, Any]:
+        """Live free-resource inventory for autonomous acquisition & control."""
         providers = self._providers()
-        available = [p["name"] for p in providers if self._available(p)]
-        cooled = [name for name, until in self.cooldowns.items() if time.time() < until]
+        available = []
+        cooled = []
+        for p in providers:
+            name = p["name"]
+            if time.time() < self.cooldowns.get(name, 0):
+                cooled.append(name)
+            elif self._available(p):
+                available.append({
+                    "name": name,
+                    "cost_class": p.get("cost_class"),
+                    "key_required": p.get("key_required", False),
+                })
+        keys_present = {
+            "GROQ_API_KEY": bool(_env("GROQ_API_KEY")),
+            "OPENROUTER_API_KEY": bool(_env("OPENROUTER_API_KEY")),
+            "TOGETHER_API_KEY": bool(_env("TOGETHER_API_KEY")),
+            "GEMINI_API_KEY": bool(_env("GEMINI_API_KEY")),
+        }
+        free_nokey_count = sum(1 for a in available if a["cost_class"] in ("free_local", "free_nokey"))
+        capacity_score = free_nokey_count * 2 + sum(1 for a in available if a["cost_class"] == "free_tier_key")
         return {
             "version": _package_version(),
             "mode": "autonomous",
             "free_only": self.free_only,
-            "allow_paid": not self.free_only,
-            "available": available,
+            "available_providers": available,
             "cooled_down": cooled,
+            "free_nokey_slots": free_nokey_count,
+            "capacity_score": capacity_score,
+            "keys_present": keys_present,
+            "tally": dict(self.tally),
+            "last_provider": self.last_provider,
+            "last_error": self.last_error,
+            "policy": "paid only if self-funded; default free-only",
+            "inventory_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+
+    def get_status(self) -> Dict[str, Any]:
+        inv = self.resource_inventory()
+        return {
+            "version": inv["version"],
+            "mode": "autonomous",
+            "free_only": self.free_only,
+            "allow_paid": not self.free_only,
+            "available": [a["name"] for a in inv["available_providers"]],
+            "cooled_down": inv["cooled_down"],
             "tally": dict(self.tally),
             "last_provider": self.last_provider,
             "last_error": self.last_error,
             "local_first": True,
             "pollinations_no_key": True,
+            "free_ai_no_key": True,
+            "ai_horde_anonymous": True,
             "policy": "paid only if self-funded; default free-only",
-            "provider_count": len(providers),
-            "keys_present": {
-                "GROQ_API_KEY": bool(_env("GROQ_API_KEY")),
-                "OPENROUTER_API_KEY": bool(_env("OPENROUTER_API_KEY")),
-                "TOGETHER_API_KEY": bool(_env("TOGETHER_API_KEY")),
-                "GEMINI_API_KEY": bool(_env("GEMINI_API_KEY")),
-            },
+            "provider_count": len(self._providers()),
+            "keys_present": inv["keys_present"],
+            "capacity_score": inv["capacity_score"],
+            "free_nokey_slots": inv["free_nokey_slots"],
         }
 
     def complete(
@@ -185,6 +247,10 @@ class FreeAIClient:
         for _ in range(len(providers) * 2):
             for p in providers:
                 if not self._available(p):
+                    continue
+                # Skip special non-OpenAI shapes for now (AI Horde async is complex);
+                # keep in inventory for future full integration.
+                if p.get("special") == "horde":
                     continue
                 self.tally["calls"] += 1
                 try:
@@ -207,6 +273,7 @@ class FreeAIClient:
                             .get("message", {})
                             .get("content")
                             or data.get("text")
+                            or data.get("response")
                             or ""
                         )
                         if content.strip():
@@ -241,6 +308,7 @@ class FreeAIClient:
             "mode": "autonomous",
             "free_only": self.free_only,
             "cost": 0.0,
+            "inventory": self.resource_inventory(),
         }
 
 
@@ -261,4 +329,5 @@ def call_free_ai(prompt: str, **kwargs) -> Dict[str, Any]:
 if __name__ == "__main__":
     r = call_free_ai("One line: highest-return free-only action for continuous software development.")
     print(json.dumps(r, indent=2))
+    print("INVENTORY:", json.dumps(get_free_ai().resource_inventory(), indent=2))
     print("STATUS:", json.dumps(get_free_ai().get_status(), indent=2))

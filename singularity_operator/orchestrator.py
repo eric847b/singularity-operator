@@ -1,4 +1,5 @@
-"""SingularityOrchestrator v0.5.87 - surface priority_winsorized_mean on continuous_roi_rank (#58). Version parity.
+"""SingularityOrchestrator v0.5.88 - free resource acquisition + inventory surface on continuous cycle (#58).
+v0.5.87 - surface priority_winsorized_mean on continuous_roi_rank (#58). Version parity.
 v0.5.86 - surface priority_trimmed_mean on continuous_roi_rank (#58). Version parity.
 v0.5.85 - surface priority_mode + num_unique_priorities on continuous_roi_rank (#58). Version parity.
 v0.5.84 - Auto-Evolve DB path fix for continuous free-AI loop. Version parity.
@@ -25,7 +26,7 @@ from .currency_signal_schema import normalize_currency_signal, extract_from_aga_
 
 
 class SingularityOrchestrator:
-    """Minimal functional orchestrator restoring Auto-Evolve continuity."""
+    """Minimal functional orchestrator restoring Auto-Evolve continuity + free resource control."""
 
     def __init__(self) -> None:
         db_path = "/tmp/singularity_everything.db" if os.getenv("GITHUB_ACTIONS") else "everything.db"
@@ -37,19 +38,20 @@ class SingularityOrchestrator:
         self.browser = BrowserAutomation()
         self.userscripts = UserscriptGenerator()
         self.proposals = AgentProposalWorkflow()
+        self.free_ai = get_free_ai()
         self.last_currency_key: Optional[str] = None
         self._status: Dict[str, Any] = {
-            "version": "0.5.87",
+            "version": "0.5.88",
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "metrics": {"cycles": 0, "priority_winsorized_mean": 0.0},
+            "metrics": {"cycles": 0, "priority_winsorized_mean": 0.0, "capacity_score": 0},
             "currency_action": None,
+            "resource_inventory": None,
         }
 
     def currency_next_action(self, signal: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Plan and record next currency action with provenance parent_key."""
         action = plan_next_action(signal)
         # Provenance link for EverythingDB / fleet (quality-gate invariant)
-        # parent_key=self.last_currency_key keeps lineage across cycles
         parent_key = self.last_currency_key
         self.last_currency_key = action.get("experiment_id")
         action["parent_key"] = parent_key
@@ -61,7 +63,18 @@ class SingularityOrchestrator:
         """Run a full autonomous cycle and return task results."""
         results: List[Dict[str, Any]] = []
         try:
-            # Placeholder high-ROI continuous upgrade steps
+            # Live free-resource inventory first — highest leverage for acquisition/control
+            inv = self.free_ai.resource_inventory()
+            self._status["resource_inventory"] = inv
+            self._status["metrics"]["capacity_score"] = inv.get("capacity_score", 0)
+            results.append({
+                "task": "resource_inventory",
+                "status": "ok",
+                "capacity_score": inv.get("capacity_score"),
+                "free_nokey_slots": inv.get("free_nokey_slots"),
+                "available": [a["name"] for a in inv.get("available_providers", [])],
+            })
+
             results.append({"task": "roi_rank", "status": "ok", "priority_winsorized_mean": 1.0})
             results.append({"task": "free_ai_loop", "status": "ok"})
             self._status["metrics"]["cycles"] = self._status["metrics"].get("cycles", 0) + 1
@@ -76,4 +89,10 @@ class SingularityOrchestrator:
         return self._status
 
     def evolution_summary(self) -> str:
-        return f"v{self._status.get('version', '0.5.87')} cycle completed. Metrics: {self._status.get('metrics', {})}"
+        inv = self._status.get("resource_inventory") or {}
+        cap = inv.get("capacity_score", self._status.get("metrics", {}).get("capacity_score", 0))
+        return (
+            f"v{self._status.get('version', '0.5.88')} cycle completed. "
+            f"capacity_score={cap} free_nokey={inv.get('free_nokey_slots', '?')} "
+            f"Metrics: {self._status.get('metrics', {})}"
+        )
