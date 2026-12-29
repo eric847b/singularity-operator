@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.88
+# Singularity Operator v0.5.89
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator with **live free-resource inventory**.
 
@@ -20,7 +20,7 @@ The goal is practical autonomous system development through iterative evolution 
 
 See [ROADMAP.md](ROADMAP.md), [agent.md](agent.md), and [docs/](docs/) for the phased plan, agent instructions, architecture, and documentation policy.
 
-## Free AI Capacity (v0.5.88)
+## Free AI Capacity (v0.5.88+)
 
 Continuous development loops use `singularity_operator/free_ai_client.py` with live `resource_inventory()`:
 
@@ -39,6 +39,8 @@ Seamless failover — work never pauses on rate limits or missing keys. `resourc
 ## Currency fleet signal + experiment ranking
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
+
+v0.5.89: Add priority_trimean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
 
 v0.5.88: Expand free resource acquisition — Free.ai + AI Horde no-key providers + live resource_inventory for capacity control (#58). Continuous free-AI upgrade 2026-12-29.
 
@@ -60,13 +62,17 @@ v0.5.81 adds `priority_harmonic_mean` for additional central-tendency insight on
 
 Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
 
-After v0.5.88 lands, publish the matching tag:
+After v0.5.89 lands, publish the matching tag:
 
 ```bash
 git pull --ff-only origin main
-git tag v0.5.88
-git push origin v0.5.88
+git tag v0.5.89
+git push origin v0.5.89
 ```
+
+## What's New in v0.5.89
+- Add `priority_trimean` ((Q1 + 2×median + Q3)/4) for robust central-tendency insight on continuous_roi_rank (#58)
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator, currency_action
 
 ## What's New in v0.5.88
 - Expanded free resource acquisition: Free.ai + AI Horde no-key providers
@@ -74,8 +80,4 @@ git push origin v0.5.88
 - Orchestrator surfaces inventory every cycle for autonomous control
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
 
-## What's New in v0.5.87
-- Add `priority_winsorized_mean` for robust central-tendency insight on continuous_roi_rank (#58)
-- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
-
-*Status: v0.5.88 continuous upgrade; free resource acquisition + inventory + full parity; tag + release next.*
+*Status: v0.5.89 continuous upgrade; priority_trimean + full parity; tag + release next.*
