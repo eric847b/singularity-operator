@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.89: Add priority_trimean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
 v0.5.87: Add priority_winsorized_mean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-28.
 v0.5.86: Add priority_trimmed_mean for robust central-tendency insight on continuous_roi_rank (#58). Version parity.
 v0.5.85: Add priority_mode + num_unique_priorities for ranking concentration insight on continuous_roi_rank (#58). Version parity.
@@ -111,6 +112,7 @@ def plan_next_action(
         priority_iqr = q3 - q1
     else:
         priority_iqr = 0.0
+        q1 = q3 = priority_median
     # Skewness: (mean - median) / std_dev for asymmetry insight (positive = right skew)
     priority_skewness = 0.0
     if priority_std_dev > 0:
@@ -190,6 +192,15 @@ def plan_next_action(
         priority_winsorized_mean = sum(winsorized) / len(winsorized)
     elif scores:
         priority_winsorized_mean = mean_score
+    # Trimean: (Q1 + 2*median + Q3)/4 for robust central tendency
+    priority_trimean = 0.0
+    if scores:
+        if len(scores) >= 4:
+            qs = statistics.quantiles(scores, n=4)
+            q1, q3 = qs[0], qs[2]
+        else:
+            q1 = q3 = priority_median
+        priority_trimean = (q1 + 2 * priority_median + q3) / 4.0
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -230,6 +241,7 @@ def plan_next_action(
         "num_unique_priorities": num_unique_priorities,
         "priority_trimmed_mean": round(priority_trimmed_mean, 3),
         "priority_winsorized_mean": round(priority_winsorized_mean, 3),
+        "priority_trimean": round(priority_trimean, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
