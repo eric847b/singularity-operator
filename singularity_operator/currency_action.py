@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.90: Add priority_midmean for robust middle-half central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
 v0.5.89: Add priority_trimean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
 v0.5.87: Add priority_winsorized_mean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-28.
 v0.5.86: Add priority_trimmed_mean for robust central-tendency insight on continuous_roi_rank (#58). Version parity.
@@ -201,6 +202,17 @@ def plan_next_action(
         else:
             q1 = q3 = priority_median
         priority_trimean = (q1 + 2 * priority_median + q3) / 4.0
+    # Midmean: mean of the middle half of the data (robust central tendency, discards outer 25% each side)
+    priority_midmean = 0.0
+    if len(scores) >= 4:
+        sorted_s = sorted(scores)
+        n = len(sorted_s)
+        start = n // 4
+        end = n - start
+        mid = sorted_s[start:end]
+        priority_midmean = sum(mid) / len(mid) if mid else 0.0
+    elif scores:
+        priority_midmean = mean_score
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -242,6 +254,7 @@ def plan_next_action(
         "priority_trimmed_mean": round(priority_trimmed_mean, 3),
         "priority_winsorized_mean": round(priority_winsorized_mean, 3),
         "priority_trimean": round(priority_trimean, 3),
+        "priority_midmean": round(priority_midmean, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
