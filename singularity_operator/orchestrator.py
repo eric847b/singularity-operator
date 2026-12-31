@@ -7,6 +7,9 @@ v0.5.85 - surface priority_mode + num_unique_priorities on continuous_roi_rank (
 v0.5.84 - Auto-Evolve DB path fix for continuous free-AI loop. Version parity.
 v0.5.83 - surface priority_quadratic_mean on continuous_roi_rank (#58). Version parity.
 v0.5.82 - surface priority_geometric_mean on continuous_roi_rank (#58). Version parity.
+
+ONE: Live currency signal is the calibrated 1. Always fetch it before planning so
+static playbook remains fallback only (Part Count = 1).
 """
 
 from datetime import datetime, timezone
@@ -48,11 +51,26 @@ class SingularityOrchestrator:
             "metrics": {"cycles": 0, "priority_midmean": 0.0, "capacity_score": 0},
             "currency_action": None,
             "resource_inventory": None,
+            "currency_signal": None,
         }
 
     def currency_next_action(self, signal: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """Plan and record next currency action with provenance parent_key."""
-        action = plan_next_action(signal)
+        """Plan and record next currency action with provenance parent_key.
+
+        Prefer a live currency signal (calibrated 1). Status-only dicts are void-fill.
+        """
+        # If caller passed a full status blob without top_experiment, try live fetch.
+        use_signal = signal
+        if signal is not None and not signal.get("top_experiment"):
+            try:
+                live = self.github.fetch_currency_signals()
+                if live and live.get("ok", True):
+                    use_signal = live
+                    self._status["currency_signal"] = live
+            except Exception:
+                use_signal = signal  # keep original on any fetch failure
+
+        action = plan_next_action(use_signal)
         # Provenance link for EverythingDB / fleet (quality-gate invariant)
         # Exact string required by Quality Gate: parent_key=self.last_currency_key
         parent_key=self.last_currency_key
@@ -78,12 +96,34 @@ class SingularityOrchestrator:
                 "available": [a["name"] for a in inv.get("available_providers", [])],
             })
 
+            # Live currency signal (calibrated 1) before planning
+            try:
+                live_signal = self.github.fetch_currency_signals()
+                self._status["currency_signal"] = live_signal
+                results.append({
+                    "task": "currency_signal",
+                    "status": "ok",
+                    "top_experiment": live_signal.get("top_experiment"),
+                    "top_score": live_signal.get("top_score"),
+                    "preferred": live_signal.get("preferred_currency_path"),
+                })
+            except Exception as e:
+                live_signal = None
+                results.append({"task": "currency_signal", "status": "error", "error": str(e)[:120]})
+
             results.append({"task": "roi_rank", "status": "ok", "priority_midmean": 1.0})
             results.append({"task": "free_ai_loop", "status": "ok"})
             self._status["metrics"]["cycles"] = self._status["metrics"].get("cycles", 0) + 1
             self._status["timestamp"] = datetime.now(timezone.utc).isoformat()
-            action = self.currency_next_action(self._status)
-            results.append({"task": "currency_next_action", "status": "ok", "action": action_summary_line(action)})
+
+            # Plan from live signal when available (ONE: live = calibrated 1)
+            action = self.currency_next_action(live_signal if live_signal else self._status)
+            results.append({
+                "task": "currency_next_action",
+                "status": "ok",
+                "action": action_summary_line(action),
+                "experiment_id": action.get("experiment_id"),
+            })
         except Exception as e:
             results.append({"task": "cycle", "status": "error", "error": str(e)})
         return results
@@ -94,8 +134,11 @@ class SingularityOrchestrator:
     def evolution_summary(self) -> str:
         inv = self._status.get("resource_inventory") or {}
         cap = inv.get("capacity_score", self._status.get("metrics", {}).get("capacity_score", 0))
+        sig = self._status.get("currency_signal") or {}
+        top = sig.get("top_experiment", "?")
         return (
             f"v{self._status.get('version', '0.5.90')} cycle completed. "
             f"capacity_score={cap} free_nokey={inv.get('free_nokey_slots', '?')} "
+            f"currency_top={top} "
             f"Metrics: {self._status.get('metrics', {})}"
         )
