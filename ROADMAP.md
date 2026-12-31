@@ -31,7 +31,7 @@ Priority: Medium → active
 Objectives:
 
 - AI-Collaboration-Hub integration ✅ hub-first fleet_sync + hub_handoff on currency actions
-- Currency experiment delivery loop ✅ `currency_next_action` maps top_experiment → concrete steps with provenance; runway_bias + effective_priority_score + distribution / concentration metrics (v0.5.66)
+- Currency experiment delivery loop ✅ `currency_next_action` maps top_experiment → concrete steps with provenance; runway_bias + effective_priority_score + distribution / concentration metrics (v0.5.66+)
 - Third Door / Nexus deeper interfaces (next)
 - Shared telemetry / event bus (next)
 
@@ -50,24 +50,24 @@ Priority: High
 Objectives:
 
 - Canonical agent.md instructions for all AI operators ✅
-- CONTINUOUS_CONTEXT freshness + public-first policy enforcement ✅ (2026-12-15)
-- Real currency delivery (human-visible next action from live ranking; system tracks via ledger only on evidence) — signal live at wealth v1.0.8
+- CONTINUOUS_CONTEXT freshness + public-first policy enforcement ✅ (refreshed 2026-12-30)
+- Real currency delivery (human-visible next action from live ranking; system tracks via ledger only on evidence) — signal live at wealth v1.0.8, refreshed 2026-12-30
 - IncompletePath heal loops + maintenance crew soft events
 - Version parity + release discipline as permanent habit
 - AGA control-plane doc alignment (AUTONOMOUS.md / AGENTS.md cross-links)
 
 ---
 
-## Current Priority Stack (2026-12-15)
+## Current Priority Stack (2026-12-30)
 
-1. Real currency delivery — top experiment **setup-session-offer** ($149) from zero-cost-wealth-playbook-tool v1.0.8. Keep surface accurate; convert only on real inbound/payment.
-2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator **v0.5.66** live with priority concentration metrics on continuous_roi_rank.
-3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first)
-4. Ecosystem integration (Third Door / Nexus, shared telemetry)
-5. Agent & AGA instruction / documentation freshness (agent.md, ROADMAP, CONTINUOUS_CONTEXT, AGA AUTONOMOUS / AGENTS)
+1. Real currency delivery — top experiment **setup-session-offer** ($149, score 49.67) from zero-cost-wealth-playbook-tool v1.0.8. Keep surface accurate; convert only on real inbound/payment. Signal refreshed 2026-12-30T23:54Z.
+2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator **v0.5.90** live with priority_midmean + free-resource inventory + continuous_roi_rank refinements.
+3. Free AI capacity expansion and reliability (FreeAIClient resource_inventory, local-first + Free.ai + AI Horde no-key providers).
+4. Ecosystem integration (Third Door / Nexus, shared telemetry).
+5. Agent & AGA instruction / documentation freshness (agent.md, ROADMAP, CONTINUOUS_CONTEXT, AGA AUTONOMOUS / AGENTS).
 
 ## Version Direction
 
-- v0.5.61–0.5.65: progressive ranking mass / dispersion / variance metrics + parity
-- v0.5.66: full priority concentration suite surfaced on continuous_roi_rank results; docs + AGA coherence pass
-- Next: optional tag/release v0.5.66 when CI green; maintain currency signal freshness; keep public Auto-Evolve looping
+- v0.5.66–0.5.89: progressive ranking concentration / central-tendency metrics (range, median, iqr, skewness, harmonic/geometric/quadratic means, trimmed/winsorized, mode, trimean, midmean) + free-AI inventory expansion + version parity
+- v0.5.90: priority_midmean + full free-resource inventory (Free.ai + AI Horde) + continuous free-AI upgrade; full version parity
+- Next: keep Auto-Evolve looping on public runners; maintain currency signal freshness; optional wealth-playbook v1.0.8 tag for Windows EXE assets; convert real inbound only
