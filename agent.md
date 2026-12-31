@@ -37,18 +37,18 @@ You are operating inside the Singularity Operator system. Every action must adva
 4. Commit messages must state the *why* and link to the goal (currency path, autonomy, free-AI reliability, etc.).
 5. After shipping, surface 2–4 concrete next highest-ROI prompts.
 
-## Current Priority Stack (2026-12-21)
+## Current Priority Stack (2026-12-30)
 
-1. **Real currency delivery** — top experiment `setup-session-offer` ($149) from zero-cost-wealth-playbook-tool **v1.0.8**. Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence. Signal last refreshed 2026-12-13T23:20Z.
-2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator is at **v0.5.71** (full concentration suite range/median/iqr/skewness + prior surfaced on continuous_roi_rank; version parity).
-3. Free AI capacity expansion and reliability (FreeAIClient failover, local-first).
+1. **Real currency delivery** — top experiment `setup-session-offer` ($149, score 49.67) from zero-cost-wealth-playbook-tool **v1.0.8**. Keep surface accurate; convert only on real inbound/payment. Ledger only on evidence. Signal last refreshed **2026-12-30T23:54Z**.
+2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator is at **v0.5.90** (priority_midmean + free-resource inventory + continuous_roi_rank refinements; full version parity).
+3. Free AI capacity expansion and reliability (FreeAIClient resource_inventory, local-first + Free.ai + AI Horde no-key providers).
 4. Ecosystem integration (Third Door / Nexus deeper interfaces, shared telemetry).
 5. Agent & AGA instruction / documentation freshness (this file, ROADMAP, CONTINUOUS_CONTEXT, AGA AUTONOMOUS.md / AGENTS.md).
 
 ## AGA (autonomous-github-agent) Notes
 
 - Private control plane / Catalyst. Keep schedules throttled or dispatch-only to protect free Actions minutes.
-- Current AGA VERSION ≈ 6.10.5. Prefer reading its AUTONOMOUS.md + AGENTS.md for control-plane conventions.
+- Prefer reading its AUTONOMOUS.md + AGENTS.md for control-plane conventions.
 - Currency bias and ROI ranking flow through AGA profile + wealth CURRENCY_STATUS → singularity continuous_roi_rank.
 - Do not re-enable heavy private cron; public engines (this repo + AI-Collaboration-Hub) carry continuous work.
 
