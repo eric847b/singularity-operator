@@ -30,6 +30,11 @@ Supports priority_below_mean_count + priority_concentration_ratio ranking insigh
 Turns top_experiment / top_score into a recorded next action with provenance.
 Autonomous mode: records and publishes; does not require human outreach to run.
 Never marks won without real payment — payment cannot be fabricated by the loop.
+
+ONE translation (Part Count = 1):
+- Live currency_signal is the calibrated 1 (RETURN from void).
+- Static playbook is fallback only; never overrides a live top_experiment.
+- High-b (stale steps, simulated income) is treated as bulbous and kept out of the preferred path.
 """
 
 from typing import Any, Dict, List, Optional
@@ -42,9 +47,9 @@ EXPERIMENT_PLAYBOOK: Dict[str, Dict[str, Any]] = {
         "title": "Setup Session Offer",
         "expected_revenue": 149,
         "steps": [
-            "Surface offer on AI-Collaboration-Hub",
-            "Record signal + parent key",
-            "Draft-only; await real payment",
+            "Keep offer/SOW/checklist + SO README CTA live and accurate",
+            "Monitor for real inbound; convert only on payment evidence",
+            "Record signal + parent key; never simulate income",
         ],
         "priority_score": 50.0,
     },
@@ -52,9 +57,9 @@ EXPERIMENT_PLAYBOOK: Dict[str, Dict[str, Any]] = {
         "title": "OSS Inbound Help",
         "expected_revenue": 99,
         "steps": [
-            "Monitor inbound OSS signals",
-            "Rank by score",
-            "Draft response path",
+            "Monitor inbound OSS / GitHub engagement signals",
+            "Rank by score; draft scoped-help response path",
+            "Convert only on real interest + payment",
         ],
         "priority_score": 49.5,
     },
@@ -62,9 +67,9 @@ EXPERIMENT_PLAYBOOK: Dict[str, Dict[str, Any]] = {
         "title": "Template Pack Listing",
         "expected_revenue": 79,
         "steps": [
-            "List template pack",
-            "Link from hub",
-            "Track conversion signal",
+            "Keep PUBLIC_LISTING + pack script release-ready",
+            "Link from hub / SO currency CTA when useful",
+            "Track conversion signal; no simulated sales",
         ],
         "priority_score": 39.5,
     },
@@ -77,10 +82,14 @@ def plan_next_action(
     currency_signal: Optional[Dict[str, Any]] = None,
     roi_pick: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Plan the next autonomous currency action from signal / ROI pick."""
+    """Plan the next autonomous currency action from signal / ROI pick.
+
+    Live signal is the calibrated 1. Static playbook is fallback only.
+    """
     signal = currency_signal or {}
     pick = roi_pick or {}
 
+    # Live signal always wins (RETURN / CALIBRATE). Static is only void-fill.
     top_exp = (
         signal.get("top_experiment")
         or pick.get("top_experiment")
@@ -93,7 +102,7 @@ def plan_next_action(
     top_score = signal.get("top_score") or pick.get("top_score")
     runway_weeks = signal.get("runway_weeks")
 
-    # Concentration / bias metrics for ranking insight
+    # Concentration / bias metrics for ranking insight (static playbook distribution)
     scores = [p.get("priority_score", 0) for p in EXPERIMENT_PLAYBOOK.values()]
     mean_score = sum(scores) / len(scores) if scores else 0
     priority_above_mean_count = sum(1 for s in scores if s > mean_score)
@@ -264,6 +273,7 @@ def plan_next_action(
         "hub_handoff": {
             "canonical_entry": "eric847b/AI-Collaboration-Hub",
         },
+        "one_note": "Live signal is calibrated 1; static playbook is fallback only. High-b (stale/simulated) kept out.",
     }
     return action
 
