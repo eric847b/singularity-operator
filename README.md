@@ -75,19 +75,18 @@ v0.5.81 adds `priority_harmonic_mean` for additional central-tendency insight on
 
 ## Releases & Windows executable
 
-Download the latest **Release** from the [Releases page](https://github.com/eric847b/singularity-operator/releases).
+**v0.5.90 is published.** Download from the [Releases page](https://github.com/eric847b/singularity-operator/releases/tag/v0.5.90).
 
-After v0.5.90 lands, publish the matching tag:
-
-```bash
-git pull --ff-only origin main
-git tag v0.5.90
-git push origin v0.5.90
-```
+Assets include:
+- `singularity-operator.exe`
+- `singularity-groq.exe`
+- Python wheel + sdist
+- `SHA256SUMS` for integrity verification
 
 ## What's New in v0.5.90
 - Add `priority_midmean` (mean of middle half, discards outer 25% each side) for robust central-tendency insight on continuous_roi_rank (#58)
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator, currency_action
+- Currency Path CTA live on README
 
 ## What's New in v0.5.89
 - Add `priority_trimean` ((Q1 + 2×median + Q3)/4) for robust central-tendency insight on continuous_roi_rank (#58)
@@ -99,4 +98,4 @@ git push origin v0.5.90
 - Orchestrator surfaces inventory every cycle for autonomous control
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
 
-*Status: v0.5.90 continuous upgrade; priority_midmean + full parity; currency path CTA live; tag + release next.*
+*Status: v0.5.90 released with assets; priority_midmean + full parity; currency path CTA live; Auto-Evolve continuous.*
