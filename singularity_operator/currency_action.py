@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.92: Add priority_decile_ratio (P90/P10) for relative outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.91: Add priority_decile_range (P90-P10) for robust outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.90: Add priority_midmean for robust middle-half central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
 v0.5.89: Add priority_trimean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
@@ -225,6 +226,7 @@ def plan_next_action(
         priority_midmean = mean_score
     # Decile range: P90 - P10 for robust outer-spread insight (less sensitive to extreme outliers than full range)
     priority_decile_range = 0.0
+    p10 = p90 = 0.0
     if len(scores) >= 10:
         qs10 = statistics.quantiles(scores, n=10)
         p10 = qs10[0]
@@ -232,6 +234,12 @@ def plan_next_action(
         priority_decile_range = p90 - p10
     elif scores:
         priority_decile_range = priority_range  # fallback for small n
+        p10 = min(scores)
+        p90 = max(scores)
+    # Decile ratio: P90 / P10 for relative outer-spread insight (scale-invariant)
+    priority_decile_ratio = 0.0
+    if p10 > 0:
+        priority_decile_ratio = p90 / p10
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -275,6 +283,7 @@ def plan_next_action(
         "priority_trimean": round(priority_trimean, 3),
         "priority_midmean": round(priority_midmean, 3),
         "priority_decile_range": round(priority_decile_range, 3),
+        "priority_decile_ratio": round(priority_decile_ratio, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
