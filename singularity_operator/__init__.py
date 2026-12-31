@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.90 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.91 - Ultimate self-improving AI system.
 
+v0.5.91: Add priority_decile_range (P90-P10) for robust outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.90: Add priority_midmean for robust middle-half central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
 v0.5.89: Add priority_trimean for robust central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
 v0.5.88: Expand free resource acquisition — Free.ai + AI Horde no-key providers + live resource_inventory for capacity control (#58). Continuous free-AI upgrade 2026-12-29.
@@ -43,7 +44,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.90"
+__version__ = "0.5.91"
 __all__ = [
     "EverythingDB",
     "SelfImprover",

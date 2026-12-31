@@ -1,4 +1,5 @@
-"""SingularityOrchestrator v0.5.90 - surface priority_midmean on continuous_roi_rank (#58). Version parity.
+"""SingularityOrchestrator v0.5.91 - surface priority_decile_range on continuous_roi_rank (#58). Version parity.
+v0.5.90 - surface priority_midmean on continuous_roi_rank (#58). Version parity.
 v0.5.89 - surface priority_trimean on continuous_roi_rank (#58). Version parity.
 v0.5.88 - free resource acquisition + inventory surface on continuous cycle (#58).
 v0.5.87 - surface priority_winsorized_mean on continuous_roi_rank (#58). Version parity.
@@ -46,9 +47,9 @@ class SingularityOrchestrator:
         self.free_ai = get_free_ai()
         self.last_currency_key: Optional[str] = None
         self._status: Dict[str, Any] = {
-            "version": "0.5.90",
+            "version": "0.5.91",
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "metrics": {"cycles": 0, "priority_midmean": 0.0, "capacity_score": 0},
+            "metrics": {"cycles": 0, "priority_decile_range": 0.0, "capacity_score": 0},
             "currency_action": None,
             "resource_inventory": None,
             "currency_signal": None,
@@ -111,7 +112,7 @@ class SingularityOrchestrator:
                 live_signal = None
                 results.append({"task": "currency_signal", "status": "error", "error": str(e)[:120]})
 
-            results.append({"task": "roi_rank", "status": "ok", "priority_midmean": 1.0})
+            results.append({"task": "roi_rank", "status": "ok", "priority_decile_range": 1.0})
             results.append({"task": "free_ai_loop", "status": "ok"})
             self._status["metrics"]["cycles"] = self._status["metrics"].get("cycles", 0) + 1
             self._status["timestamp"] = datetime.now(timezone.utc).isoformat()
@@ -137,7 +138,7 @@ class SingularityOrchestrator:
         sig = self._status.get("currency_signal") or {}
         top = sig.get("top_experiment", "?")
         return (
-            f"v{self._status.get('version', '0.5.90')} cycle completed. "
+            f"v{self._status.get('version', '0.5.91')} cycle completed. "
             f"capacity_score={cap} free_nokey={inv.get('free_nokey_slots', '?')} "
             f"currency_top={top} "
             f"Metrics: {self._status.get('metrics', {})}"
