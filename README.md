@@ -20,6 +20,19 @@ The goal is practical autonomous system development through iterative evolution 
 
 See [ROADMAP.md](ROADMAP.md), [agent.md](agent.md), and [docs/](docs/) for the phased plan, agent instructions, architecture, and documentation policy.
 
+## Currency Path (preferred)
+
+Live ranked experiment from the fleet currency signal:
+
+**Cashflow Setup Session — $149 (45–60 min)**  
+Offline ledger + runway + one ranked experiment. Same-day report. No subscriptions, no bank APIs.
+
+→ **[Client-facing offer page](https://github.com/eric847b/zero-cost-wealth-playbook-tool/blob/main/templates/setup_session_offer.md)**  
+→ Full toolkit: [eric847b/zero-cost-wealth-playbook-tool](https://github.com/eric847b/zero-cost-wealth-playbook-tool) (v1.0.8)  
+→ Windows EXEs + client pack: [Releases](https://github.com/eric847b/zero-cost-wealth-playbook-tool/releases/tag/v1.0.8)
+
+Signal is machine-readable via `GitHubSeamless.fetch_currency_signals()` → `continuous_roi_rank`. Never simulate income; ledger only after real payment.
+
 ## Free AI Capacity (v0.5.88+)
 
 Continuous development loops use `singularity_operator/free_ai_client.py` with live `resource_inventory()`:
@@ -86,4 +99,4 @@ git push origin v0.5.90
 - Orchestrator surfaces inventory every cycle for autonomous control
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
 
-*Status: v0.5.90 continuous upgrade; priority_midmean + full parity; tag + release next.*
+*Status: v0.5.90 continuous upgrade; priority_midmean + full parity; currency path CTA live; tag + release next.*
