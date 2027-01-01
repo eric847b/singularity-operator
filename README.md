@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.92
+# Singularity Operator v0.5.93
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator with **live free-resource inventory**.
 
@@ -53,6 +53,8 @@ Seamless failover — work never pauses on rate limits or missing keys. `resourc
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.93: Add priority_quartile_ratio (Q3/Q1) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
+
 v0.5.92: Add priority_decile_ratio (P90/P10) for relative outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 
 v0.5.91: Add priority_decile_range (P90-P10) for robust outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
@@ -79,13 +81,18 @@ v0.5.81 adds `priority_harmonic_mean` for additional central-tendency insight on
 
 ## Releases & Windows executable
 
-**v0.5.92 is published.** Download from the [Releases page](https://github.com/eric847b/singularity-operator/releases/tag/v0.5.92).
+**v0.5.93 is published.** Download from the [Releases page](https://github.com/eric847b/singularity-operator/releases/tag/v0.5.93).
 
 Assets include:
 - `singularity-operator.exe`
 - `singularity-groq.exe`
 - Python wheel + sdist
 - `SHA256SUMS` for integrity verification
+
+## What's New in v0.5.93
+- Add `priority_quartile_ratio` (Q3 / Q1) for relative middle-spread insight on continuous_roi_rank (#58)
+- Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator, currency_action
+- Currency Path CTA live on README
 
 ## What's New in v0.5.92
 - Add `priority_decile_ratio` (P90 / P10) for relative outer-spread insight on continuous_roi_rank (#58)
@@ -112,4 +119,4 @@ Assets include:
 - Orchestrator surfaces inventory every cycle for autonomous control
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator
 
-*Status: v0.5.92 released with assets; priority_decile_ratio + full parity; currency path CTA live; Auto-Evolve continuous.*
+*Status: v0.5.93 released with assets; priority_quartile_ratio + full parity; currency path CTA live; Auto-Evolve continuous.*
