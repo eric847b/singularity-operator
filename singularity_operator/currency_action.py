@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.93: Add priority_quartile_ratio (Q3/Q1) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.92: Add priority_decile_ratio (P90/P10) for relative outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.91: Add priority_decile_range (P90-P10) for robust outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.90: Add priority_midmean for robust middle-half central-tendency insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-29.
@@ -240,6 +241,12 @@ def plan_next_action(
     priority_decile_ratio = 0.0
     if p10 > 0:
         priority_decile_ratio = p90 / p10
+    # Quartile ratio: Q3 / Q1 for relative middle-spread insight (scale-invariant, complementary to decile)
+    priority_quartile_ratio = 0.0
+    if q1 > 0:
+        priority_quartile_ratio = q3 / q1
+    elif priority_median > 0 and priority_iqr > 0:
+        priority_quartile_ratio = 1.0 + (priority_iqr / priority_median)
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -284,6 +291,7 @@ def plan_next_action(
         "priority_midmean": round(priority_midmean, 3),
         "priority_decile_range": round(priority_decile_range, 3),
         "priority_decile_ratio": round(priority_decile_ratio, 3),
+        "priority_quartile_ratio": round(priority_quartile_ratio, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
