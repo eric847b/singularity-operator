@@ -50,7 +50,7 @@ Priority: High
 Objectives:
 
 - Canonical agent.md instructions for all AI operators ✅
-- CONTINUOUS_CONTEXT freshness + public-first policy enforcement ✅ (refreshed 2026-12-30)
+- CONTINUOUS_CONTEXT freshness + public-first policy enforcement ✅ (refreshed 2027-01-02)
 - Real currency delivery (human-visible next action from live ranking; system tracks via ledger only on evidence) — signal live at wealth v1.0.8, refreshed 2026-12-30
 - IncompletePath heal loops + maintenance crew soft events
 - Version parity + release discipline as permanent habit
@@ -58,10 +58,10 @@ Objectives:
 
 ---
 
-## Current Priority Stack (2026-12-30)
+## Current Priority Stack (2027-01-02)
 
 1. Real currency delivery — top experiment **setup-session-offer** ($149, score 49.67) from zero-cost-wealth-playbook-tool v1.0.8. Keep surface accurate; convert only on real inbound/payment. Signal refreshed 2026-12-30T23:54Z.
-2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator **v0.5.90** live with priority_midmean + free-resource inventory + continuous_roi_rank refinements.
+2. Public-first continuous Auto-Evolve + quality gates (never burn private Actions minutes). singularity-operator **v0.5.95** live with priority_iqr_ratio + full concentration metrics + free-resource inventory + continuous_roi_rank refinements.
 3. Free AI capacity expansion and reliability (FreeAIClient resource_inventory, local-first + Free.ai + AI Horde no-key providers).
 4. Ecosystem integration (Third Door / Nexus, shared telemetry).
 5. Agent & AGA instruction / documentation freshness (agent.md, ROADMAP, CONTINUOUS_CONTEXT, AGA AUTONOMOUS / AGENTS).
@@ -70,4 +70,6 @@ Objectives:
 
 - v0.5.66–0.5.89: progressive ranking concentration / central-tendency metrics (range, median, iqr, skewness, harmonic/geometric/quadratic means, trimmed/winsorized, mode, trimean, midmean) + free-AI inventory expansion + version parity
 - v0.5.90: priority_midmean + full free-resource inventory (Free.ai + AI Horde) + continuous free-AI upgrade; full version parity
-- Next: keep Auto-Evolve looping on public runners; maintain currency signal freshness; optional wealth-playbook v1.0.8 tag for Windows EXE assets; convert real inbound only
+- v0.5.91–0.5.94: additional relative dispersion ratios (decile, mad, quartile, etc.) on continuous_roi_rank
+- **v0.5.95 (current):** priority_iqr_ratio (IQR/median) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2027-01-02.
+- Next: keep Auto-Evolve looping on public runners; maintain currency signal freshness; optional wealth-playbook v1.0.8 tag for Windows EXE assets if not already published; convert real inbound only
