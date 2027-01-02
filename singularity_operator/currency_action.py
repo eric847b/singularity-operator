@@ -1,5 +1,6 @@
 """Currency experiment next-action planner (autonomous-safe).
 
+v0.5.95: Add priority_iqr_ratio (IQR/median) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2027-01-02.
 v0.5.94: Add priority_mad_ratio (MAD/median) for relative robust dispersion insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2027-01-02.
 v0.5.93: Add priority_quartile_ratio (Q3/Q1) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.92: Add priority_decile_ratio (P90/P10) for relative outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
@@ -252,6 +253,10 @@ def plan_next_action(
     priority_mad_ratio = 0.0
     if priority_median > 0:
         priority_mad_ratio = priority_mad / priority_median
+    # IQR ratio: IQR / median for relative middle-spread insight (scale-invariant, complementary to mad_ratio)
+    priority_iqr_ratio = 0.0
+    if priority_median > 0:
+        priority_iqr_ratio = priority_iqr / priority_median
 
     runway_bias_factor = 1.0
     if runway_weeks is not None and runway_weeks < 12:
@@ -298,6 +303,7 @@ def plan_next_action(
         "priority_decile_ratio": round(priority_decile_ratio, 3),
         "priority_quartile_ratio": round(priority_quartile_ratio, 3),
         "priority_mad_ratio": round(priority_mad_ratio, 3),
+        "priority_iqr_ratio": round(priority_iqr_ratio, 3),
         "mode": "autonomous",
         "policy": {
             "never_mark_won_without_payment": True,
