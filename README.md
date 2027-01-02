@@ -1,4 +1,4 @@
-# Singularity Operator v0.5.94
+# Singularity Operator v0.5.95
 
 **Self-improving AI system** with EverythingDB, fleet orchestration, AGA metrics feedback, **deep currency experiment ranking**, AGA usage/credits visibility, continuous upgrade from live ROI ranking, and canonical **agent.md** instructions for all AI operators — powered by a zero-cost free AI rotator with **live free-resource inventory**.
 
@@ -53,6 +53,8 @@ Seamless failover — work never pauses on rate limits or missing keys. `resourc
 
 `GitHubSeamless.fetch_currency_signals()` pulls version + capabilities + **top_experiment / top_score / next_concrete_step** from `eric847b/zero-cost-wealth-playbook-tool` (CURRENCY_STATUS.md JSON).
 
+v0.5.95: Add priority_iqr_ratio (IQR/median) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2027-01-02.
+
 v0.5.94: Add priority_mad_ratio (MAD/median) for relative robust dispersion insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2027-01-02.
 
 v0.5.93: Add priority_quartile_ratio (Q3/Q1) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
@@ -61,11 +63,12 @@ v0.5.93: Add priority_quartile_ratio (Q3/Q1) for relative middle-spread insight 
 
 ## Releases & Windows executable
 
-**v0.5.94 is published.** Download from the [Releases page](https://github.com/eric847b/singularity-operator/releases/tag/v0.5.94).
+**v0.5.95 is published.** Download from the [Releases page](https://github.com/eric847b/singularity-operator/releases/tag/v0.5.95).
 
-## What's New in v0.5.94
-- Add `priority_mad_ratio` (MAD / median) for relative robust dispersion insight on continuous_roi_rank (#58)
+## What's New in v0.5.95
+- Add `priority_iqr_ratio` (IQR / median) for relative middle-spread insight on continuous_roi_rank (#58)
 - Full version parity across VERSION, pyproject.toml, __init__.py, README.md, orchestrator, currency_action
 - Currency Path CTA live on README
+- Fixed Release workflow verify-version failure caused by lagging README version
 
-*Status: v0.5.94 released with assets; priority_mad_ratio + full parity; currency path CTA live; Auto-Evolve continuous.*
+*Status: v0.5.95 released with assets; priority_iqr_ratio + full parity; currency path CTA live; Auto-Evolve continuous.*
