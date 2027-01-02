@@ -1,5 +1,6 @@
-"""Singularity Operator v0.5.94 - Ultimate self-improving AI system.
+"""Singularity Operator v0.5.95 - Ultimate self-improving AI system.
 
+v0.5.95: Add priority_iqr_ratio (IQR/median) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2027-01-02.
 v0.5.94: Add priority_mad_ratio (MAD/median) for relative robust dispersion insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2027-01-02.
 v0.5.93: Add priority_quartile_ratio (Q3/Q1) for relative middle-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
 v0.5.92: Add priority_decile_ratio (P90/P10) for relative outer-spread insight on continuous_roi_rank (#58). Full version parity. Continuous free-AI upgrade 2026-12-31.
@@ -47,7 +48,7 @@ from .dynamics_core import (
     STATE_INACTIVE,
 )
 
-__version__ = "0.5.94"
+__version__ = "0.5.95"
 __all__ = [
     "EverythingDB",
     "SelfImprover",
